@@ -7,11 +7,19 @@ There are several implementations of `libsass` for a variety of languages. Here 
 * [go_sass](https://github.com/suapapa/go_sass)
 * [gosass](https://github.com/moovweb/gosass)
 
+### Lua
+* [lua-sass](https://github.com/craigbarnes/lua-sass)
+
 ### .NET
 * [NSass](https://github.com/TBAPI-0KA/NSass)
+* [Sass.Net](https://github.com/andyalm/Sass.Net)
 
 ### node.js
 * [node-sass](https://github.com/andrew/node-sass)
+
+### Perl
+* [CSS::Sass](https://github.com/caldwell/CSS-Sass)
+* [Text::Sass::XS](https://github.com/ysasaki/Text-Sass-XS)
 
 ### PHP
 * [sassphp](https://github.com/sensational/sassphp)
@@ -24,3 +32,6 @@ There are several implementations of `libsass` for a variety of languages. Here 
 
 ### Ruby
 * [sassruby](https://github.com/hcatlin/sassruby)
+
+### Scala
+* [Sass-Scala](https://github.com/kkung/Sass-Scala)
