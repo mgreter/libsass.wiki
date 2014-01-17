@@ -17,6 +17,9 @@ There are several implementations of `libsass` for a variety of languages. Here 
 ### node.js
 * [node-sass](https://github.com/andrew/node-sass)
 
+### JavaScript
+* [sass.js](https://github.com/medialize/sass.js)
+
 ### Perl
 * [CSS::Sass](https://github.com/caldwell/CSS-Sass)
 * [Text::Sass::XS](https://github.com/ysasaki/Text-Sass-XS)
