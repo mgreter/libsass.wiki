@@ -12,6 +12,7 @@ There are several implementations of `libsass` for a variety of languages. Here 
 * [lua-sass](https://github.com/craigbarnes/lua-sass)
 
 ### .NET
+* [libsass-net](https://github.com/darrenkopp/libsass-net)
 * [NSass](https://github.com/TBAPI-0KA/NSass)
 * [Sass.Net](https://github.com/andyalm/Sass.Net)
 
