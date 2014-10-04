@@ -1,7 +1,7 @@
 This is an article about how to help with libsass issues. Issue triage is a fancy word for explaining how we deal with incoming issues and make sure that the right problems get worked on. The lifecycle of an issue goes like this:
 
 1. Issue is reported by a user.
-2. If the issue seems like a bug, then the "bug". 
+2. If the issue seems like a bug, then the "bug" tag is added. 
 3. If the reporting user didn't also create a spec test over at sass/sass-spec, the "needs test" tag is added.
 4. Verify that Ruby Sass *does not* have the same bug. LibSass strives to be an exact replica of how Ruby Sass works. If it's an issue that neither project has solved, please close the ticket with the "not in sass" label.
 5. The smallest possible breaking test is created in sass-spec. Cut away any extra information or non-breaking code until the core issue is made clear. 
