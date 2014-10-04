@@ -6,4 +6,4 @@ We're always needing help, so checkout our issue tracker, help some people out, 
 
 Also, for reference, here is our [[Issue-Triage]] document.
 
-Oh, and don't forget we always follow [http://sass-lang.com/community-guidelines](Sass Community Guidelines). Be nice and everyone else will be nice too!
+Oh, and don't forget we always follow [Sass Community Guidelines](http://sass-lang.com/community-guidelines). Be nice and everyone else will be nice too!
