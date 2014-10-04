@@ -1,4 +1,4 @@
-This is an article about how to help with libsass issues. The lifecycle of an issue goes like this:
+This is an article about how to help with libsass issues. Issue triage is a fancy word for explaining how we deal with incoming issues and make sure that the right problems get worked on. The lifecycle of an issue goes like this:
 
 1. Issue is reported by a user.
 2. If the issue seems like a bug, then the "bug". 
