@@ -1,4 +1,3 @@
-
 ## Requirements
 In order to install and setup your local development environment, there are some prerequisites: 
 
@@ -38,11 +37,19 @@ At this point, if you get an error, something is most likely wrong with your com
 
 ## Running The Spec Against LibSass
 
-To run the spec against libsass, just run:
+Then, to run the spec against libsass, just run:
 
 ````
 ./script/spec
 ````
+
+If you get an error about `SASS_LIBSASS_PATH`, you may still need to set a variable pointing to the libsass folder, like this:
+
+````
+export SASS_LIBSASS_PATH=/Users/you/path/libsass
+````
+
+...where the latter part is to the `libsass` directory you've cloned. You can get this path by typing `pwd` in the Terminal
 
 ## Running the Spec Against Ruby Sass
 
