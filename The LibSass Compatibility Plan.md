@@ -15,7 +15,7 @@ The overriding goal is correctness.
 ## Verifying Correctness
 Libsass uses the spec for its testing. The spec was originally based off s3.2 tests. Many things have changed in Ruby Sass since then and some of the tests need to be updated and changed in order to get them to match both libsass and Ruby Sass.
 
-Until this project is complete, the spec will be primarily a place to test libsass. By the time libsass reaches 3.4
+Until this project is complete, the spec will be primarily a place to test libsass. By the time libsass reaches 3.4, it is our goal that sass-spec will be fully usable as an official testing source for ALL implementations of Sass.
 
 ## Version Naming
 Until libsass reaches parity with Ruby Sass, we will be aggressively bumping versions, and libsass 3.4 will be the peer to Ruby Sass 3.4 in every way.
