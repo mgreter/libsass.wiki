@@ -24,7 +24,7 @@ The `input_path` can be defined on `sass_options` and on `sass_file_context`. Yo
 
 ### output_path
 
-Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate links in the source-maps. The actual file has to be written by the actual binding/implementation.
+Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate links in the source-maps. The actual file has to be written by the actual binding/implementation. If the `output_path` is omitted, `libsass` tries to extrapolate one from the `input_path` by adding to or replacing the file ending with `.css`.
 
 ## 
 
