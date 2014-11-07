@@ -24,7 +24,9 @@ The `input_path` can be defined on `sass_options` and on `sass_file_context`. Yo
 
 ### output_path
 
-Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate the source-maps.
+Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate links in the source-maps.
+
+## 
 
 ## Internal structs
 
