@@ -16,6 +16,18 @@ This mirrors very well how `libsass` uses these structures.
 - `sass_file_context` is a specific implementation that adds the `input_path` field
 - `sass_data_context` is a specific implementation that adds the `input_source` field
 
+## Common Pitfalls
+
+### input_path
+
+The `input_path` can be defined on `sass_options` and on `sass_file_context`. You only need to set it on `sass_options` if you want to oversteer how relative links for source-maps are generated. It is pretty usefull if you have a `sass_data_context` but know the original path. You normally don't set it on `sass_options` when you already set it on `sass_file_context`. Actually if you do not set it on `sass_options`, `sass_file_context` will do it.
+
+### output_path
+
+Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate the source-maps.
+
+## Internal structs
+
 ### sass_options
 
 ```
