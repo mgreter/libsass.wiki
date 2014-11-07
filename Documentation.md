@@ -20,11 +20,11 @@ This mirrors very well how `libsass` uses these structures.
 
 ### input_path
 
-The `input_path` can be defined on `sass_options` and on `sass_file_context`. You only need to set it on `sass_options` if you want to oversteer how relative links for source-maps are generated. It is pretty usefull if you have a `sass_data_context` but know the original path. You normally don't set it on `sass_options` when you already set it on `sass_file_context`. Actually if you do not set it on `sass_options`, `sass_file_context` will do it.
+The `input_path` can be defined on `sass_options` and on `sass_file_context`. You only need to set it on `sass_options` if you want to oversteer how relative links for source-maps are generated. It is pretty usefull if you have a `sass_data_context` and know the original path. You normally don't set it on `sass_options` when using `sass_file_context`. Actually if you do not set it on `sass_options`, `sass_file_context` will do it itself.
 
 ### output_path
 
-Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate links in the source-maps.
+Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate links in the source-maps. The actual file has to be written by the actual binding/implementation.
 
 ## 
 
@@ -267,3 +267,5 @@ finalize_sass_context(ctx, RETVAL, err);
 free (sass_option_get_c_functions(ctx_opt));
 free_sass_file_context(file_ctx);
 ```
+
+It is recommended to only use the functional API and not access the structs directly!
