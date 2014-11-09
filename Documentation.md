@@ -4,29 +4,29 @@ Data is stored internally in structs:
 
 ```
 struct sass_options;
-struct sass_context;
-struct sass_file_context;
-struct sass_data_context;
+struct sass_context : sass_options;
+struct sass_file_context : sass_context;
+struct sass_data_context : sass_context;
 ```
 
 This mirrors very well how `libsass` uses these structures.
 
 - `sass_options` holds everything you feed in before/for the compilation. There also exists `input_file` and `output_file`, because they are used to generate/calculate links in source-maps.
 - `sass_context` holds all the data returned by the compilation step. 
-- `sass_file_context` is a specific implementation that adds the `input_path` field
+- `sass_file_context` is a specific implementation that adds no additional field
 - `sass_data_context` is a specific implementation that adds the `input_source` field
+
+Structs can be down-casted to access the `context` or the `options`.
 
 ## Common Pitfalls
 
 ### input_path
 
-The `input_path` can be defined on `sass_options` and on `sass_file_context`. You only need to set it on `sass_options` if you want to oversteer how relative links for source-maps are generated. It is pretty usefull if you have a `sass_data_context` and know the original path. You normally don't set it on `sass_options` when using `sass_file_context`. Actually if you do not set it on `sass_options`, `sass_file_context` will do it itself.
+The `input_path` is part of `sass_options`, altough it also is the main options for `sass_file_context`. But it is also used to generate realtive links in source-maps. Therefore it is pretty usefull if you have a `sass_data_context` and know the original path.
 
 ### output_path
 
-Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate links in the source-maps. The actual file has to be written by the actual binding/implementation. If the `output_path` is omitted, `libsass` tries to extrapolate one from the `input_path` by adding to or replacing the file ending with `.css`.
-
-## 
+Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate links in source-maps. The file has to be written to the disk by the binding/implementation. If the `output_path` is omitted, `libsass` tries to extrapolate one from the `input_path` by replacing (or adding) the file ending with `.css`.
 
 ## Internal structs
 
@@ -101,10 +101,6 @@ struct Sass_C_Function_Descriptor* c_functions;
 ### sass_context
 
 ```
-// the config options
-struct sass_options options;
-```
-```
 // generated output data
 char* output_string;
 ```
@@ -126,146 +122,225 @@ int num_included_files;
 ### sass_file_context
 
 ```
-// base sass context
-struct sass_context context;
-```
-```
-// input file to read
-const char* input_path;
+// no additional fields added
+// input_path is already on options
 ```
 
 ### sass_data_context
 
 ```
-// base sass context
-struct sass_context context;
-```
-```
 // provided source string
 const char* source_string;
 ```
 
-## SYNOPSIS
+## Sass_Context API
 
 ```
-// create and initialize some specific context
-struct sass_file_context* new_sass_file_context   (void);
-struct sass_data_context* new_sass_data_context   (void);
+// Forward declaration
+struct Sass_Options;
+struct Sass_Context; // : Sass_Options
+struct Sass_File_Context; // : Sass_Context
+struct Sass_Data_Context; // : Sass_Context
 
-// release all memory allocated and also ourself
-void free_sass_file_context (struct sass_file_context* ctx);
-void free_sass_data_context (struct sass_data_context* ctx);
+// Create and initialize a specific context
+struct Sass_File_Context* sass_make_file_context (const char* source_string);
+struct Sass_Data_Context* sass_make_data_context (const char* input_path);
 
-// call the compilation step for the specific context
-void compile_sass_file_context (struct sass_file_context* c_ctx);
-void compile_sass_data_context (struct sass_data_context* c_ctx);
+// Call the compilation step for the specific context
+int sass_compile_file_context (struct Sass_File_Context* ctx);
+int sass_compile_data_context (struct Sass_Data_Context* ctx);
+
+// Release all memory allocated and also ourself
+void sass_delete_file_context (struct Sass_File_Context* ctx);
+void sass_delete_data_context (struct Sass_Data_Context* ctx);
+
+// Getters for context from specific implementation
+struct Sass_Context* sass_file_context_get_context(struct Sass_File_Context* ctx);
+struct Sass_Context* sass_data_context_get_context(struct Sass_Data_Context* ctx);
+
+// Getters for context options from Sass_Context
+struct Sass_Options* sass_context_get_options(struct Sass_Context* ctx);
+struct Sass_Options* sass_file_context_get_options(struct Sass_File_Context* ctx);
+struct Sass_Options* sass_data_context_get_options(struct Sass_Data_Context* ctx);
+
+// Getters and setters for options
+// const int sass_option_get_precision (struct Sass_Options* options);
+void sass_option_set_precision (struct Sass_Options* options, int precision);
+// const enum Sass_Output_Style sass_option_get_output_style (struct Sass_Options* options);
+void sass_option_set_output_style (struct Sass_Options* options, enum Sass_Output_Style output_style);
+// const bool sass_option_get_source_comments (struct Sass_Options* options);
+void sass_option_set_source_comments (struct Sass_Options* options, bool source_comments);
+// const bool sass_option_get_source_map_embed (struct Sass_Options* options);
+void sass_option_set_source_map_embed (struct Sass_Options* options, bool source_map_embed);
+// const bool sass_option_get_source_map_contents (struct Sass_Options* options);
+void sass_option_set_source_map_contents (struct Sass_Options* options, bool source_map_contents);
+// const bool sass_option_get_omit_source_map_url (struct Sass_Options* options);
+void sass_option_set_omit_source_map_url (struct Sass_Options* options, bool omit_source_map_url);
+// const bool sass_option_get_is_indented_syntax_src (struct Sass_Options* options);
+void sass_option_set_is_indented_syntax_src (struct Sass_Options* options, bool is_indented_syntax_src);
+// const char* sass_option_get_input_path (struct Sass_Options* options);
+void sass_option_set_input_path (struct Sass_Options* options, const char* input_path);
+// const char* sass_option_get_output_path (struct Sass_Options* options);
+void sass_option_set_output_path (struct Sass_Options* options, const char* output_path);
+// const char* sass_option_get_image_path (struct Sass_Options* options);
+void sass_option_set_image_path (struct Sass_Options* options, const char* image_path);
+// const char* sass_option_get_include_path (struct Sass_Options* options);
+void sass_option_set_include_path (struct Sass_Options* options, const char* include_path);
+// const char* sass_option_get_source_map_file (struct Sass_Options* options);
+void sass_option_set_source_map_file (struct Sass_Options* options, const char* source_map_file);
+// Sass_C_Function_List sass_option_get_c_functions (struct Sass_Options* options);
+void sass_option_set_c_functions (struct Sass_Options* options, Sass_C_Function_List c_functions);
+
+// Getter functions for context
+const char* sass_context_get_output_string (struct Sass_Context* ctx);
+int sass_context_get_error_status (struct Sass_Context* ctx);
+const char* sass_context_get_error_message (struct Sass_Context* ctx);
+const char* sass_context_get_source_map_string (struct Sass_Context* ctx);
+char** sass_context_get_included_files (struct Sass_Context* ctx);
+
+// Setters for specific data context option
+// const char* sass_data_context_get_source_string (struct Sass_Data_Context* ctx);
+void sass_data_context_set_source_string (struct Sass_Data_Context* ctx, const char* source_string);
+
+// Push function for include paths (no manipulation support for now)
+void sass_option_push_include_path(struct Sass_Options* options, const char* path);
 ```
 
-## Functional API
+## Sass_Value API
 
 ```
-// getters for context from specific implementation
-struct sass_context* sass_file_context_get_context(struct sass_file_context* ctx);
-struct sass_context* sass_data_context_get_context(struct sass_data_context* ctx);
+// Type for Sass values
+enum Sass_Tag {
+  SASS_BOOLEAN,
+  SASS_NUMBER,
+  SASS_COLOR,
+  SASS_STRING,
+  SASS_LIST,
+  SASS_MAP,
+  SASS_NULL,
+  SASS_ERROR
+};
 
-// getters for context options from sass_context
-struct sass_options* sass_context_get_options(struct sass_context* ctx);
-struct sass_options* sass_file_context_get_options(struct sass_file_context* ctx);
-struct sass_options* sass_data_context_get_options(struct sass_data_context* ctx);
+// Tags for denoting Sass list separators
+enum Sass_Separator {
+  SASS_COMMA,
+  SASS_SPACE
+};
 
-// create getter and setters for options
-//  -> sass_option_set_source_map_file("file");
-DECLARE_SASS_OPTION_ACCESSOR(const int, precision);
-DECLARE_SASS_OPTION_ACCESSOR(const int, output_style);
-DECLARE_SASS_OPTION_ACCESSOR(const bool, source_comments);
-DECLARE_SASS_OPTION_ACCESSOR(const bool, source_map_embed);
-DECLARE_SASS_OPTION_ACCESSOR(const bool, source_map_contents);
-DECLARE_SASS_OPTION_ACCESSOR(const bool, omit_source_map_url);
-DECLARE_SASS_OPTION_ACCESSOR(const bool, is_indented_syntax_src);
-DECLARE_SASS_OPTION_ACCESSOR(const char*, input_path);
-DECLARE_SASS_OPTION_ACCESSOR(const char*, output_path);
-DECLARE_SASS_OPTION_ACCESSOR(const char*, image_path);
-DECLARE_SASS_OPTION_ACCESSOR(const char*, include_paths);
-DECLARE_SASS_OPTION_ACCESSOR(const char*, source_map_file);
-DECLARE_SASS_OPTION_ACCESSOR(struct Sass_C_Function_Descriptor*, c_functions);
+// Return the sass tag for a generic sass value
+enum Sass_Tag sass_value_get_tag(union Sass_Value* v);
 
-#define DECLARE_SASS_CONTEXT_GETTER(type, option) \
-  type sass_context_get_##option (struct sass_context* ctx);
+// Check value for specified type
+bool sass_value_is_null(union Sass_Value* v);
+bool sass_value_is_number(union Sass_Value* v);
+bool sass_value_is_string(union Sass_Value* v);
+bool sass_value_is_boolean(union Sass_Value* v);
+bool sass_value_is_color(union Sass_Value* v);
+bool sass_value_is_list(union Sass_Value* v);
+bool sass_value_is_map(union Sass_Value* v);
+bool sass_value_is_error(union Sass_Value* v);
 
-#define IMPLEMENT_SASS_CONTEXT_GETTER(type, option) \
-  type sass_context_get_##option (struct sass_context* ctx) { return ctx->option; }
+// Getters and setters for Sass_Number
+double sass_number_get_value(union Sass_Value* v);
+void sass_number_set_value(union Sass_Value* v, double value);
+const char* sass_number_get_unit(union Sass_Value* v);
+void sass_number_set_unit(union Sass_Value* v, char* unit);
 
-// create getter functions for context
-//  -> sass_context_get_source_map_string();
-DECLARE_SASS_CONTEXT_GETTER(const char*, output_string);
-DECLARE_SASS_CONTEXT_GETTER(const int, error_status);
-DECLARE_SASS_CONTEXT_GETTER(const char*, error_message);
-DECLARE_SASS_CONTEXT_GETTER(const char*, source_map_string);
-DECLARE_SASS_CONTEXT_GETTER(char**, included_files);
-DECLARE_SASS_CONTEXT_GETTER(const int, num_included_files);
+// Getters and setters for Sass_String
+const char* sass_string_get_value(union Sass_Value* v);
+void sass_string_set_value(union Sass_Value* v, char* value);
 
-#define DECLARE_SASS_FILE_CONTEXT_SETTER(type, option) \
-  void sass_file_context_set_##option (struct sass_file_context* ctx, type option);
-#define IMPLEMENT_SASS_FILE_CONTEXT_SETTER(type, option) \
-  void sass_file_context_set_##option (struct sass_file_context* ctx, type option) { ctx->option = option; }
+// Getters and setters for Sass_Boolean
+bool sass_boolean_get_value(union Sass_Value* v);
+void sass_boolean_set_value(union Sass_Value* v, bool value);
 
-// create setters for specific file context option
-//  -> sass_file_context_set_input_path("input.scss");
-DECLARE_SASS_FILE_CONTEXT_SETTER(const char*, input_path);
+// Getters and setters for Sass_Color
+double sass_color_get_r(union Sass_Value* v);
+void sass_color_set_r(union Sass_Value* v, double r);
+double sass_color_get_g(union Sass_Value* v);
+void sass_color_set_g(union Sass_Value* v, double g);
+double sass_color_get_b(union Sass_Value* v);
+void sass_color_set_b(union Sass_Value* v, double b);
+double sass_color_get_a(union Sass_Value* v);
+void sass_color_set_a(union Sass_Value* v, double a);
 
-#define DECLARE_SASS_DATA_CONTEXT_SETTER(type, option) \
-  void sass_data_context_set_##option (struct sass_data_context* ctx, type option);
-#define IMPLEMENT_SASS_DATA_CONTEXT_SETTER(type, option) \
-  void sass_data_context_set_##option (struct sass_data_context* ctx, type option) { ctx->option = option; }
+// Getters and setters for Sass_List
+size_t sass_list_get_length(union Sass_Value* v);
+enum Sass_Separator sass_list_get_separator(union Sass_Value* v);
+void sass_list_set_separator(union Sass_Value* v, enum Sass_Separator value);
+// Getters and setters for Sass_List values
+union Sass_Value* sass_list_get_value(union Sass_Value* v, size_t i);
+void sass_list_set_value(union Sass_Value* v, size_t i, union Sass_Value* value);
 
-// create setters for specific data context option
-//  -> sass_data_context_set_source_string("A { color: red; }");
-DECLARE_SASS_DATA_CONTEXT_SETTER(const char*, source_string);
+// Getters and setters for Sass_Map
+size_t sass_map_get_length(union Sass_Value* v);
+// Getters and setters for Sass_List keys and values
+union Sass_Value* sass_map_get_key(union Sass_Value* v, size_t i);
+void sass_map_set_key(union Sass_Value* v, size_t i, union Sass_Value*);
+union Sass_Value* sass_map_get_value(union Sass_Value* v, size_t i);
+void sass_map_set_value(union Sass_Value* v, size_t i, union Sass_Value*);
+
+// Getters and setters for Sass_Error
+char* sass_error_get_message(union Sass_Value* v);
+void sass_error_set_message(union Sass_Value* v, char* msg);
+
+// Creator functions for all value types
+union Sass_Value* sass_make_null    (void);
+union Sass_Value* sass_make_boolean (bool val);
+union Sass_Value* sass_make_string  (const char* val);
+union Sass_Value* sass_make_number  (double val, const char* unit);
+union Sass_Value* sass_make_color   (double r, double g, double b, double a);
+union Sass_Value* sass_make_list    (size_t len, enum Sass_Separator sep);
+union Sass_Value* sass_make_map     (size_t len);
+union Sass_Value* sass_make_error   (const char* msg);
+
+// Generic destructor function for all types
+// Will release memory of all associated Sass_Values
+void sass_delete_value (union Sass_Value* val);
 ```
 
 ## Example from `perl-libsass`
 
 ### init_sass_options
 ```
-SV **input_path_sv          = hv_fetchs(perl_options, "input_path",           false);
-SV **output_path_sv         = hv_fetchs(perl_options, "output_path",          false);
-SV **output_style_sv        = hv_fetchs(perl_options, "output_style",         false);
-SV **source_comments_sv     = hv_fetchs(perl_options, "source_comments",      false);
-SV **omit_source_map_sv     = hv_fetchs(perl_options, "omit_source_map",      false);
-SV **omit_source_map_url_sv = hv_fetchs(perl_options, "omit_source_map_url",  false);
-SV **source_map_contents_sv = hv_fetchs(perl_options, "source_map_contents",  false);
-SV **source_map_embed_sv    = hv_fetchs(perl_options, "source_map_embed",     false);
-SV **include_paths_sv       = hv_fetchs(perl_options, "include_paths",        false);
-SV **precision_sv           = hv_fetchs(perl_options, "precision",            false);
-SV **image_path_sv          = hv_fetchs(perl_options, "image_path",           false);
-SV **source_map_file_sv     = hv_fetchs(perl_options, "source_map_file",      false);
-SV **sass_functions_sv      = hv_fetchs(perl_options, "sass_functions",       false);
+    SV **input_path_sv          = hv_fetchs(perl_options, "input_path",           false);
+    SV **output_path_sv         = hv_fetchs(perl_options, "output_path",          false);
+    SV **output_style_sv        = hv_fetchs(perl_options, "output_style",         false);
+    SV **source_comments_sv     = hv_fetchs(perl_options, "source_comments",      false);
+    SV **omit_source_map_sv     = hv_fetchs(perl_options, "omit_source_map",      false);
+    SV **omit_source_map_url_sv = hv_fetchs(perl_options, "omit_source_map_url",  false);
+    SV **source_map_contents_sv = hv_fetchs(perl_options, "source_map_contents",  false);
+    SV **source_map_embed_sv    = hv_fetchs(perl_options, "source_map_embed",     false);
+    SV **include_paths_sv       = hv_fetchs(perl_options, "include_paths",        false);
+    SV **precision_sv           = hv_fetchs(perl_options, "precision",            false);
+    SV **image_path_sv          = hv_fetchs(perl_options, "image_path",           false);
+    SV **source_map_file_sv     = hv_fetchs(perl_options, "source_map_file",      false);
+    SV **sass_functions_sv      = hv_fetchs(perl_options, "sass_functions",       false);
 
-if (input_path_sv)          sass_option_set_input_path          (sass_options, safe_svpv(*input_path_sv, ""));
-if (output_path_sv)         sass_option_set_output_path         (sass_options, safe_svpv(*output_path_sv, ""));
-if (output_style_sv)        sass_option_set_output_style        (sass_options, SvUV(*output_style_sv));
-if (source_comments_sv)     sass_option_set_source_comments     (sass_options, SvTRUE(*source_comments_sv));
-if (omit_source_map_sv)     sass_option_set_omit_source_map_url (sass_options, SvTRUE(*omit_source_map_sv));
-if (omit_source_map_url_sv) sass_option_set_omit_source_map_url (sass_options, SvTRUE(*omit_source_map_url_sv));
-if (source_map_contents_sv) sass_option_set_source_map_contents (sass_options, SvTRUE(*source_map_contents_sv));
-if (source_map_embed_sv)    sass_option_set_source_map_embed    (sass_options, SvTRUE(*source_map_embed_sv));
-if (include_paths_sv)       sass_option_set_include_paths       (sass_options, safe_svpv(*include_paths_sv, ""));
-if (precision_sv)           sass_option_set_precision           (sass_options, SvUV(*precision_sv));
-if (image_path_sv)          sass_option_set_image_path          (sass_options, safe_svpv(*image_path_sv, ""));
-if (source_map_file_sv)     sass_option_set_source_map_file     (sass_options, safe_svpv(*source_map_file_sv, ""));
+    if (input_path_sv)          sass_option_set_input_path          (sass_options, safe_svpv(*input_path_sv, ""));
+    if (output_path_sv)         sass_option_set_output_path         (sass_options, safe_svpv(*output_path_sv, ""));
+    if (output_style_sv)        sass_option_set_output_style        (sass_options, SvUV(*output_style_sv));
+    if (source_comments_sv)     sass_option_set_source_comments     (sass_options, SvTRUE(*source_comments_sv));
+    if (omit_source_map_sv)     sass_option_set_omit_source_map_url (sass_options, SvTRUE(*omit_source_map_sv));
+    if (omit_source_map_url_sv) sass_option_set_omit_source_map_url (sass_options, SvTRUE(*omit_source_map_url_sv));
+    if (source_map_contents_sv) sass_option_set_source_map_contents (sass_options, SvTRUE(*source_map_contents_sv));
+    if (source_map_embed_sv)    sass_option_set_source_map_embed    (sass_options, SvTRUE(*source_map_embed_sv));
+    if (include_paths_sv)       sass_option_set_include_path        (sass_options, safe_svpv(*include_paths_sv, ""));
+    if (precision_sv)           sass_option_set_precision           (sass_options, SvUV(*precision_sv));
+    if (image_path_sv)          sass_option_set_image_path          (sass_options, safe_svpv(*image_path_sv, ""));
+    if (source_map_file_sv)     sass_option_set_source_map_file     (sass_options, safe_svpv(*source_map_file_sv, ""));
 ```
 
 ### compile_sass_file
+
 ```
-struct sass_file_context* file_ctx = new_sass_file_context();
-struct sass_context* ctx = sass_file_context_get_context(file_ctx);
-struct sass_options* ctx_opt = sass_context_get_options(ctx);
-sass_file_context_set_input_path(file_ctx, input_path);
+struct Sass_File_Context* file_ctx = sass_make_file_context(input_path);
+struct Sass_Context* ctx = sass_file_context_get_context(file_ctx);
+struct Sass_Options* ctx_opt = sass_context_get_options(ctx);
 SV* err = init_sass_options(ctx_opt, options);
-if (!SvTRUE(err)) compile_sass_file_context(file_ctx);
+if (!SvTRUE(err)) sass_compile_file_context(file_ctx);
 finalize_sass_context(ctx, RETVAL, err);
-free (sass_option_get_c_functions(ctx_opt));
-free_sass_file_context(file_ctx);
+sass_delete_file_context(file_ctx);
 ```
 
 It is recommended to only use the functional API and not access the structs directly!
