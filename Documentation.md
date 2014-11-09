@@ -122,7 +122,7 @@ int num_included_files;
 ### sass_file_context
 
 ```
-// no additional fields added
+// no additional fields required
 // input_path is already on options
 ```
 
