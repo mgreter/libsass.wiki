@@ -520,7 +520,7 @@ struct Sass_C_Function_Descriptor {
 };
 ```
 
-## Example from `perl-libsass`
+## Example from [`perl-libsass`] [1]
 
 ### init_sass_options
 ```
@@ -565,3 +565,5 @@ sass_delete_file_context(file_ctx);
 ```
 
 It is recommended to only use the functional API and not access the structs directly!
+
+[1]: https://github.com/sass/perl-libsass/blob/api/c-interface/lib/CSS/Sass.xs#L465
