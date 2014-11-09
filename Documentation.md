@@ -25,12 +25,12 @@ struct sass_data_context : sass_context;
 
 This mirrors very well how `libsass` uses these structures.
 
-- `sass_options` holds everything you feed in before/for the compilation. There also exists `input_file` and `output_file`, because they are used to generate/calculate links in source-maps.
+- `sass_options` holds everything you feed in before/for the compilation. This also holds `input_path` and `output_path` options, because they are used to generate/calculate relative links in source-maps. The `input_path` is shared with `sass_file_context`.
 - `sass_context` holds all the data returned by the compilation step. 
-- `sass_file_context` is a specific implementation that adds no additional field
+- `sass_file_context` is a specific implementation that requires no additional fields
 - `sass_data_context` is a specific implementation that adds the `input_source` field
 
-Structs can be down-casted to access `context` or `options`.
+Structs can be down-casted to access its `context` or `options`.
 
 ## Common Pitfalls
 
