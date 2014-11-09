@@ -193,6 +193,122 @@ void sass_data_context_set_source_string (struct Sass_Data_Context* ctx, const c
 void sass_option_push_include_path(struct Sass_Options* options, const char* path);
 ```
 
+### Internal Sass_Context struct
+
+```
+// Input behaviours
+enum Sass_Input_Style {
+  SASS_CONTEXT_NULL,
+  SASS_CONTEXT_FILE,
+  SASS_CONTEXT_DATA,
+  SASS_CONTEXT_FOLDER
+};
+
+// simple linked list
+struct string_list {
+  string_list* next;
+  const char*  string;
+};
+
+// sass config options structure
+struct Sass_Options {
+
+  // Precision for fractional numbers
+  int precision;
+
+  // Output style for the generated css code
+  // A value from above SASS_STYLE_* constants
+  enum Sass_Output_Style output_style;
+
+  // Emit comments in the generated CSS indicating
+  // the corresponding source line.
+  bool source_comments;
+
+  // embed sourceMappingUrl as data uri
+  bool source_map_embed;
+
+  // embed include contents in maps
+  bool source_map_contents;
+
+  // Disable sourceMappingUrl in css output
+  bool omit_source_map_url;
+
+  // Treat source_string as sass (as opposed to scss)
+  bool is_indented_syntax_src;
+
+  // The input path is used for source map
+  // generation. It can be used to define
+  // something with string compilation or to
+  // overload the input file path. It is
+  // set to "stdin" for data contexts and
+  // to the input file on file contexts.
+  const char* input_path;
+
+  // The output path is used for source map
+  // generation. Libsass will not write to
+  // this file, it is just used to create
+  // information in source-maps etc.
+  const char* output_path;
+
+  // For the image-url Sass function
+  const char* image_path;
+
+  // Colon-separated list of paths
+  // Semicolon-separated on Windows
+  // Maybe use array interface instead?
+  const char* include_path;
+
+  // Include path (linked string list)
+  struct string_list* include_paths;
+
+  // Path to source map file
+  // Enables source map generation
+  // Used to create sourceMappingUrl
+  const char* source_map_file;
+
+  // Custom functions that can be called from sccs code
+  struct Sass_C_Function_Descriptor** c_functions;
+
+};
+
+// base for all contexts
+struct Sass_Context : Sass_Options
+{
+
+  // store context type info
+  enum Sass_Input_Style type;
+
+  // generated output data
+  char* output_string;
+
+  // generated source map json
+  char* source_map_string;
+
+  // error status
+  int error_status;
+  char* error_message;
+
+  // report imported files
+  char** included_files;
+
+};
+
+// struct for file compilation
+struct Sass_File_Context : Sass_Context {
+
+  // no additional fields
+
+};
+
+// struct for data compilation
+struct Sass_Data_Context : Sass_Context {
+
+  // provided source string
+  const char* source_string;
+
+};
+```
+
 ## Sass_Value API
 
 ```
@@ -286,36 +402,140 @@ union Sass_Value* sass_make_error   (const char* msg);
 void sass_delete_value (union Sass_Value* val);
 ```
 
+### Internal Sass_Value struct
+
+```
+struct Sass_Unknown {
+  enum Sass_Tag tag;
+};
+
+struct Sass_Boolean {
+  enum Sass_Tag tag;
+  bool          value;
+};
+
+struct Sass_Number {
+  enum Sass_Tag tag;
+  double        value;
+  char*         unit;
+};
+
+struct Sass_Color {
+  enum Sass_Tag tag;
+  double        r;
+  double        g;
+  double        b;
+  double        a;
+};
+
+struct Sass_String {
+  enum Sass_Tag tag;
+  char*         value;
+};
+
+struct Sass_List {
+  enum Sass_Tag       tag;
+  enum Sass_Separator separator;
+  size_t              length;
+  // null terminated "array"
+  union Sass_Value**  values;
+};
+
+struct Sass_Map {
+  enum Sass_Tag              tag;
+  size_t                     length;
+  struct Sass_MapPair*  pairs;
+};
+
+struct Sass_Null {
+  enum Sass_Tag tag;
+};
+
+struct Sass_Error {
+  enum Sass_Tag tag;
+  char*         message;
+};
+
+union Sass_Value {
+  struct Sass_Unknown unknown;
+  struct Sass_Boolean boolean;
+  struct Sass_Number  number;
+  struct Sass_Color   color;
+  struct Sass_String  string;
+  struct Sass_List    list;
+  struct Sass_Map     map;
+  struct Sass_Null    null;
+  struct Sass_Error   error;
+};
+
+struct Sass_MapPair {
+  union Sass_Value* key;
+  union Sass_Value* value;
+};
+```
+
+## Sass_C_Function API
+
+```
+// Forward declaration
+struct Sass_C_Function_Descriptor;
+
+// Typedef defining null terminated list of custom functions
+typedef struct Sass_C_Function_Descriptor* (*Sass_C_Function_List);
+typedef struct Sass_C_Function_Descriptor (*Sass_C_Function_Callback);
+// Typedef defining custom function prototype and its return value type
+typedef union Sass_Value*(*Sass_C_Function)(union Sass_Value*, void *cookie);
+
+// Creators for sass function list and function descriptors
+Sass_C_Function_List sass_make_function_list(size_t length);
+struct Sass_C_Function_Descriptor* sass_make_function(const char* signature, Sass_C_Function fn, void* cookie);
+
+// Getters for function descriptors
+const char* sass_function_get_signature(struct Sass_C_Function_Descriptor* fn);
+Sass_C_Function sass_function_get_function(struct Sass_C_Function_Descriptor* fn);
+void* sass_function_get_cookie(struct Sass_C_Function_Descriptor* fn);
+```
+
+### Internal Sass_C_Function structs
+
+```
+struct Sass_C_Function_Descriptor {
+  const char*     signature;
+  Sass_C_Function function;
+  void* cookie;
+};
+```
+
 ## Example from `perl-libsass`
 
 ### init_sass_options
 ```
-    SV **input_path_sv          = hv_fetchs(perl_options, "input_path",           false);
-    SV **output_path_sv         = hv_fetchs(perl_options, "output_path",          false);
-    SV **output_style_sv        = hv_fetchs(perl_options, "output_style",         false);
-    SV **source_comments_sv     = hv_fetchs(perl_options, "source_comments",      false);
-    SV **omit_source_map_sv     = hv_fetchs(perl_options, "omit_source_map",      false);
-    SV **omit_source_map_url_sv = hv_fetchs(perl_options, "omit_source_map_url",  false);
-    SV **source_map_contents_sv = hv_fetchs(perl_options, "source_map_contents",  false);
-    SV **source_map_embed_sv    = hv_fetchs(perl_options, "source_map_embed",     false);
-    SV **include_paths_sv       = hv_fetchs(perl_options, "include_paths",        false);
-    SV **precision_sv           = hv_fetchs(perl_options, "precision",            false);
-    SV **image_path_sv          = hv_fetchs(perl_options, "image_path",           false);
-    SV **source_map_file_sv     = hv_fetchs(perl_options, "source_map_file",      false);
-    SV **sass_functions_sv      = hv_fetchs(perl_options, "sass_functions",       false);
+SV **input_path_sv          = hv_fetchs(perl_options, "input_path",           false);
+SV **output_path_sv         = hv_fetchs(perl_options, "output_path",          false);
+SV **output_style_sv        = hv_fetchs(perl_options, "output_style",         false);
+SV **source_comments_sv     = hv_fetchs(perl_options, "source_comments",      false);
+SV **omit_source_map_sv     = hv_fetchs(perl_options, "omit_source_map",      false);
+SV **omit_source_map_url_sv = hv_fetchs(perl_options, "omit_source_map_url",  false);
+SV **source_map_contents_sv = hv_fetchs(perl_options, "source_map_contents",  false);
+SV **source_map_embed_sv    = hv_fetchs(perl_options, "source_map_embed",     false);
+SV **include_paths_sv       = hv_fetchs(perl_options, "include_paths",        false);
+SV **precision_sv           = hv_fetchs(perl_options, "precision",            false);
+SV **image_path_sv          = hv_fetchs(perl_options, "image_path",           false);
+SV **source_map_file_sv     = hv_fetchs(perl_options, "source_map_file",      false);
+SV **sass_functions_sv      = hv_fetchs(perl_options, "sass_functions",       false);
 
-    if (input_path_sv)          sass_option_set_input_path          (sass_options, safe_svpv(*input_path_sv, ""));
-    if (output_path_sv)         sass_option_set_output_path         (sass_options, safe_svpv(*output_path_sv, ""));
-    if (output_style_sv)        sass_option_set_output_style        (sass_options, SvUV(*output_style_sv));
-    if (source_comments_sv)     sass_option_set_source_comments     (sass_options, SvTRUE(*source_comments_sv));
-    if (omit_source_map_sv)     sass_option_set_omit_source_map_url (sass_options, SvTRUE(*omit_source_map_sv));
-    if (omit_source_map_url_sv) sass_option_set_omit_source_map_url (sass_options, SvTRUE(*omit_source_map_url_sv));
-    if (source_map_contents_sv) sass_option_set_source_map_contents (sass_options, SvTRUE(*source_map_contents_sv));
-    if (source_map_embed_sv)    sass_option_set_source_map_embed    (sass_options, SvTRUE(*source_map_embed_sv));
-    if (include_paths_sv)       sass_option_set_include_path        (sass_options, safe_svpv(*include_paths_sv, ""));
-    if (precision_sv)           sass_option_set_precision           (sass_options, SvUV(*precision_sv));
-    if (image_path_sv)          sass_option_set_image_path          (sass_options, safe_svpv(*image_path_sv, ""));
-    if (source_map_file_sv)     sass_option_set_source_map_file     (sass_options, safe_svpv(*source_map_file_sv, ""));
+if (input_path_sv)          sass_option_set_input_path          (sass_options, safe_svpv(*input_path_sv, ""));
+if (output_path_sv)         sass_option_set_output_path         (sass_options, safe_svpv(*output_path_sv, ""));
+if (output_style_sv)        sass_option_set_output_style        (sass_options, SvUV(*output_style_sv));
+if (source_comments_sv)     sass_option_set_source_comments     (sass_options, SvTRUE(*source_comments_sv));
+if (omit_source_map_sv)     sass_option_set_omit_source_map_url (sass_options, SvTRUE(*omit_source_map_sv));
+if (omit_source_map_url_sv) sass_option_set_omit_source_map_url (sass_options, SvTRUE(*omit_source_map_url_sv));
+if (source_map_contents_sv) sass_option_set_source_map_contents (sass_options, SvTRUE(*source_map_contents_sv));
+if (source_map_embed_sv)    sass_option_set_source_map_embed    (sass_options, SvTRUE(*source_map_embed_sv));
+if (include_paths_sv)       sass_option_set_include_path        (sass_options, safe_svpv(*include_paths_sv, ""));
+if (precision_sv)           sass_option_set_precision           (sass_options, SvUV(*precision_sv));
+if (image_path_sv)          sass_option_set_image_path          (sass_options, safe_svpv(*image_path_sv, ""));
+if (source_map_file_sv)     sass_option_set_source_map_file     (sass_options, safe_svpv(*source_map_file_sv, ""));
 ```
 
 ### compile_sass_file
