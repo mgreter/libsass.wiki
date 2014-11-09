@@ -99,7 +99,12 @@ const char* image_path;
 ```
 // Colon-separated list of paths
 // Semicolon-separated on Windows
-const char* include_paths;
+const char* include_path;
+```
+```
+// Additional include paths
+// Must be null delimited
+char** include_paths;
 ```
 ```
 // Path to source map file
