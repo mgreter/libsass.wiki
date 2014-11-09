@@ -16,7 +16,7 @@ This mirrors very well how `libsass` uses these structures.
 - `sass_file_context` is a specific implementation that adds no additional field
 - `sass_data_context` is a specific implementation that adds the `input_source` field
 
-Structs can be down-casted to access the `context` or the `options`.
+Structs can be down-casted to access `context` or `options`.
 
 ## Common Pitfalls
 
