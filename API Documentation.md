@@ -130,6 +130,7 @@ char* source_map_string;
 ```
 // error status
 int error_status;
+char* error_json;
 char* error_message;
 ```
 ```
@@ -201,6 +202,7 @@ void sass_option_set_c_functions (struct Sass_Options* options, Sass_C_Function_
 // Getter functions for context
 const char* sass_context_get_output_string (struct Sass_Context* ctx);
 int sass_context_get_error_status (struct Sass_Context* ctx);
+const char* sass_context_get_error_json (struct Sass_Context* ctx);
 const char* sass_context_get_error_message (struct Sass_Context* ctx);
 const char* sass_context_get_source_map_string (struct Sass_Context* ctx);
 char** sass_context_get_included_files (struct Sass_Context* ctx);
@@ -305,6 +307,7 @@ struct Sass_Context : Sass_Options
 
   // error status
   int error_status;
+  char* error_json;
   char* error_message;
 
   // report imported files
