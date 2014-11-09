@@ -465,9 +465,9 @@ struct Sass_List {
 };
 
 struct Sass_Map {
-  enum Sass_Tag              tag;
-  size_t                     length;
-  struct Sass_MapPair*  pairs;
+  enum Sass_Tag        tag;
+  size_t               length;
+  struct Sass_MapPair* pairs;
 };
 
 struct Sass_Null {
