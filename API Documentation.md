@@ -318,7 +318,8 @@ struct Sass_Context : Sass_Options
 // struct for file compilation
 struct Sass_File_Context : Sass_Context {
 
-  // no additional fields
+  // no additional fields required
+  // input_path is already on options
 
 };
 
