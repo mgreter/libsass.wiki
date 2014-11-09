@@ -1,5 +1,19 @@
 # C-Interface
 
+## Usage
+
+```
+#include "sass_context.h"
+```
+
+The old interface may still work
+
+```
+#include "sass_interface.h"
+```
+
+## Internals
+
 Data is stored internally in structs:
 
 ```
