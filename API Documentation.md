@@ -702,7 +702,7 @@ if (source_map_file_sv)     sass_option_set_source_map_file     (sass_options, s
 if (importer_sv) { sass_option_set_importer(sass_options, sass_make_importer(sass_importer, *importer_sv)); }
 ```
 
-### compile_sass_file
+### compile_sass_file 
 
 ```
 struct Sass_Data_Context* data_ctx = sass_make_data_context(input_string);
@@ -714,7 +714,7 @@ finalize_sass_context(ctx, RETVAL, err);
 sass_delete_data_context(data_ctx);
 ```
 
-Alternative
+Or if you only want to query `included_files`
 ```
 struct Sass_File_Context* file_ctx = sass_make_file_context(input_path);
 struct Sass_Context* ctx = sass_file_context_get_context(file_ctx);
@@ -724,13 +724,11 @@ if (!SvTRUE(err)) {
   struct Sass_Compiler* compiler = sass_make_file_compiler(file_ctx);
   sass_compiler_parse(compiler);
   // included_files is already available
-  sass_compiler_execute(compiler);
+  // sass_compiler_execute(compiler);
   sass_delete_compiler(compiler);
 }
 finalize_sass_context(ctx, RETVAL, err);
 sass_delete_file_context(file_ctx);
 ```
-
-It is recommended to only use the functional API and not access the structs directly!
 
 [1]: https://github.com/sass/perl-libsass/blob/api/c-interface/lib/CSS/Sass.xs#L465
