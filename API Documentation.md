@@ -671,19 +671,20 @@ struct Sass_C_Function_Descriptor {
 
 ### init_sass_options
 ```
-SV **input_path_sv          = hv_fetchs(perl_options, "input_path",           false);
-SV **output_path_sv         = hv_fetchs(perl_options, "output_path",          false);
-SV **output_style_sv        = hv_fetchs(perl_options, "output_style",         false);
-SV **source_comments_sv     = hv_fetchs(perl_options, "source_comments",      false);
-SV **omit_source_map_sv     = hv_fetchs(perl_options, "omit_source_map",      false);
-SV **omit_source_map_url_sv = hv_fetchs(perl_options, "omit_source_map_url",  false);
-SV **source_map_contents_sv = hv_fetchs(perl_options, "source_map_contents",  false);
-SV **source_map_embed_sv    = hv_fetchs(perl_options, "source_map_embed",     false);
-SV **include_paths_sv       = hv_fetchs(perl_options, "include_paths",        false);
-SV **precision_sv           = hv_fetchs(perl_options, "precision",            false);
-SV **image_path_sv          = hv_fetchs(perl_options, "image_path",           false);
-SV **source_map_file_sv     = hv_fetchs(perl_options, "source_map_file",      false);
-SV **sass_functions_sv      = hv_fetchs(perl_options, "sass_functions",       false);
+SV** input_path_sv          = hv_fetchs(perl_options, "input_path",           false);
+SV** output_path_sv         = hv_fetchs(perl_options, "output_path",          false);
+SV** output_style_sv        = hv_fetchs(perl_options, "output_style",         false);
+SV** source_comments_sv     = hv_fetchs(perl_options, "source_comments",      false);
+SV** omit_source_map_sv     = hv_fetchs(perl_options, "omit_source_map",      false);
+SV** omit_source_map_url_sv = hv_fetchs(perl_options, "omit_source_map_url",  false);
+SV** source_map_contents_sv = hv_fetchs(perl_options, "source_map_contents",  false);
+SV** source_map_embed_sv    = hv_fetchs(perl_options, "source_map_embed",     false);
+SV** include_paths_sv       = hv_fetchs(perl_options, "include_paths",        false);
+SV** precision_sv           = hv_fetchs(perl_options, "precision",            false);
+SV** image_path_sv          = hv_fetchs(perl_options, "image_path",           false);
+SV** source_map_file_sv     = hv_fetchs(perl_options, "source_map_file",      false);
+SV** sass_functions_sv      = hv_fetchs(perl_options, "sass_functions",       false);
+SV** importer_sv            = hv_fetchs(perl_options, "importer",             false);
 
 if (input_path_sv)          sass_option_set_input_path          (sass_options, safe_svpv(*input_path_sv, ""));
 if (output_path_sv)         sass_option_set_output_path         (sass_options, safe_svpv(*output_path_sv, ""));
