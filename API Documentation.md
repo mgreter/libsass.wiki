@@ -698,6 +698,8 @@ if (include_paths_sv)       sass_option_set_include_path        (sass_options, s
 if (precision_sv)           sass_option_set_precision           (sass_options, SvUV(*precision_sv));
 if (image_path_sv)          sass_option_set_image_path          (sass_options, safe_svpv(*image_path_sv, ""));
 if (source_map_file_sv)     sass_option_set_source_map_file     (sass_options, safe_svpv(*source_map_file_sv, ""));
+
+if (importer_sv) { sass_option_set_importer(sass_options, sass_make_importer(sass_importer, *importer_sv)); }
 ```
 
 ### compile_sass_file
