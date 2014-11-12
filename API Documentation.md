@@ -724,6 +724,7 @@ if (!SvTRUE(err)) {
   struct Sass_Compiler* compiler = sass_make_file_compiler(file_ctx);
   sass_compiler_parse(compiler);
   // included_files is already available
+  char** included_files = sass_context_get_included_files(ctx);
   // sass_compiler_execute(compiler);
   sass_delete_compiler(compiler);
 }
