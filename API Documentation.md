@@ -36,7 +36,7 @@ Structs can be down-casted to access its `context` or `options`.
 
 ### input_path
 
-The `input_path` is part of `sass_options`, altough it also is the main options for `sass_file_context`. But it is also used to generate realtive links in source-maps. Therefore it is pretty usefull if you have a `sass_data_context` and know the original path.
+The `input_path` is part of `sass_options`, but it also is the main option for `sass_file_context`. It is also used to generate relative file links in source-maps. Therefore it is pretty usefull to pass this information, if you have a `sass_data_context` and know the original path.
 
 ### output_path
 
@@ -83,23 +83,23 @@ bool is_indented_syntax_src;
 // overload the input file path. It is
 // set to "stdin" for data contexts and
 // to the input file on file contexts.
-const char* input_path;
+char* input_path;
 ```
 ```
 // The output path is used for source map
 // generating. Libsass will not write to
 // this file, it is just used to create
 // information in source-maps etc.
-const char* output_path;
+char* output_path;
 ```
 ```
 // For the image-url Sass function
-const char* image_path;
+char* image_path;
 ```
 ```
 // Colon-separated list of paths
 // Semicolon-separated on Windows
-const char* include_path;
+char* include_path;
 ```
 ```
 // Additional include paths
@@ -110,7 +110,7 @@ char** include_paths;
 // Path to source map file
 // Enables the source map generating
 // Used to create sourceMappingUrl
-const char* source_map_file;
+char* source_map_file;
 ```
 ```
 // Custom functions that can be called from sccs code
@@ -136,6 +136,10 @@ char* source_map_string;
 int error_status;
 char* error_json;
 char* error_message;
+// error position
+char* error_path;
+size_t error_line;
+size_t error_column;
 ```
 ```
 // report imported files
@@ -160,6 +164,9 @@ const char* source_string;
 
 ```
 // Forward declaration
+struct Sass_Compiler;
+
+// Forward declaration
 struct Sass_Options;
 struct Sass_Context; // : Sass_Options
 struct Sass_File_Context; // : Sass_Context
@@ -175,20 +182,33 @@ struct Sass_Data_Context* sass_make_data_context (char* source_string);
 int sass_compile_file_context (struct Sass_File_Context* ctx);
 int sass_compile_data_context (struct Sass_Data_Context* ctx);
 
+// Create a sass compiler instance for more control
+struct Sass_Compiler* sass_make_file_compiler (struct Sass_File_Context* file_ctx);
+struct Sass_Compiler* sass_make_data_compiler (struct Sass_Data_Context* data_ctx);
+
+// Execute the different compilation steps individually
+// Usefull if you only want to query the included files
+int sass_compiler_parse(struct Sass_Compiler* compiler);
+int sass_compiler_execute(struct Sass_Compiler* compiler);
+
+// Release all memory allocated with the compiler
+// This does _not_ include any contexts or options
+void sass_delete_compiler(struct Sass_Compiler* compiler);
+
 // Release all memory allocated and also ourself
 void sass_delete_file_context (struct Sass_File_Context* ctx);
 void sass_delete_data_context (struct Sass_Data_Context* ctx);
 
 // Getters for context from specific implementation
-struct Sass_Context* sass_file_context_get_context (struct Sass_File_Context* ctx);
-struct Sass_Context* sass_data_context_get_context (struct Sass_Data_Context* ctx);
+struct Sass_Context* sass_file_context_get_context (struct Sass_File_Context* file_ctx);
+struct Sass_Context* sass_data_context_get_context (struct Sass_Data_Context* data_ctx);
 
 // Getters for context options from Sass_Context
 struct Sass_Options* sass_context_get_options (struct Sass_Context* ctx);
-struct Sass_Options* sass_file_context_get_options (struct Sass_File_Context* ctx);
-struct Sass_Options* sass_data_context_get_options (struct Sass_Data_Context* ctx);
-void sass_file_context_set_options (struct Sass_File_Context* ctx, struct Sass_Options* opt);
-void sass_data_context_set_options (struct Sass_Data_Context* ctx, struct Sass_Options* opt);
+struct Sass_Options* sass_file_context_get_options (struct Sass_File_Context* file_ctx);
+struct Sass_Options* sass_data_context_get_options (struct Sass_Data_Context* data_ctx);
+void sass_file_context_set_options (struct Sass_File_Context* file_ctx, struct Sass_Options* opt);
+void sass_data_context_set_options (struct Sass_Data_Context* data_ctx, struct Sass_Options* opt);
 
 
 // Getters for options
@@ -224,11 +244,14 @@ void sass_option_set_c_functions (struct Sass_Options* options, Sass_C_Function_
 void sass_option_set_importer (struct Sass_Options* options, Sass_C_Import_Callback importer);
 
 
-// Getter functions for context
+// Getter for context
 const char* sass_context_get_output_string (struct Sass_Context* ctx);
 int sass_context_get_error_status (struct Sass_Context* ctx);
 const char* sass_context_get_error_json (struct Sass_Context* ctx);
 const char* sass_context_get_error_message (struct Sass_Context* ctx);
+const char* sass_context_get_error_path (struct Sass_Context* ctx);
+size_t sass_context_get_error_line (struct Sass_Context* ctx);
+size_t sass_context_get_error_column (struct Sass_Context* ctx);
 const char* sass_context_get_source_map_string (struct Sass_Context* ctx);
 char** sass_context_get_included_files (struct Sass_Context* ctx);
 
@@ -255,7 +278,7 @@ enum Sass_Input_Style {
 // simple linked list
 struct string_list {
   string_list* next;
-  const char*  string;
+  char*        string;
 };
 
 // sass config options structure
@@ -290,21 +313,21 @@ struct Sass_Options {
   // overload the input file path. It is
   // set to "stdin" for data contexts and
   // to the input file on file contexts.
-  const char* input_path;
+  char* input_path;
 
   // The output path is used for source map
   // generation. Libsass will not write to
   // this file, it is just used to create
   // information in source-maps etc.
-  const char* output_path;
+  char* output_path;
 
   // For the image-url Sass function
-  const char* image_path;
+  char* image_path;
 
   // Colon-separated list of paths
   // Semicolon-separated on Windows
   // Maybe use array interface instead?
-  const char* include_path;
+  char* include_path;
 
   // Include path (linked string list)
   struct string_list* include_paths;
@@ -312,7 +335,7 @@ struct Sass_Options {
   // Path to source map file
   // Enables source map generation
   // Used to create sourceMappingUrl
-  const char* source_map_file;
+  char* source_map_file;
 
   // Custom functions that can be called from sccs code
   Sass_C_Function_List c_functions;
@@ -339,6 +362,10 @@ struct Sass_Context : Sass_Options
   int error_status;
   char* error_json;
   char* error_message;
+  // error position
+  char* error_path;
+  size_t error_line;
+  size_t error_column;
 
   // report imported files
   char** included_files;
@@ -359,6 +386,25 @@ struct Sass_Data_Context : Sass_Context {
   // provided source string
   char* source_string;
 
+};
+
+// Compiler states
+enum Sass_Compiler_State {
+  SASS_COMPILER_CREATED,
+  SASS_COMPILER_PARSED,
+  SASS_COMPILER_EXECUTED
+};
+
+// link c and cpp context
+struct Sass_Compiler {
+  // progress status
+  Sass_Compiler_State state;
+  // must be Sass::Block
+  void*         root;
+  // must be Sass::Context
+  void*         cpp_ctx;
+  // original c context
+  Sass_Context* c_ctx;
 };
 ```
 
@@ -602,9 +648,9 @@ void* sass_function_get_cookie (Sass_C_Function_Callback fn);
 ```
 // External import entry
 struct Sass_Import {
-  const char* path;
-  char*       source;
-  char*       srcmap;
+  char* path;
+  char* source;
+  char* srcmap;
 };
 
 // Struct to hold importer callback
@@ -663,6 +709,23 @@ SV* err = init_sass_options(ctx_opt, options);
 if (!SvTRUE(err)) sass_compile_data_context(data_ctx);
 finalize_sass_context(ctx, RETVAL, err);
 sass_delete_data_context(data_ctx);
+```
+
+Alternative
+```
+struct Sass_File_Context* file_ctx = sass_make_file_context(input_path);
+struct Sass_Context* ctx = sass_file_context_get_context(file_ctx);
+struct Sass_Options* ctx_opt = sass_context_get_options(ctx);
+SV* err = init_sass_options(ctx_opt, options);
+if (!SvTRUE(err)) {
+  struct Sass_Compiler* compiler = sass_make_file_compiler(file_ctx);
+  sass_compiler_parse(compiler);
+  // included_files is already available
+  sass_compiler_execute(compiler);
+  sass_delete_compiler(compiler);
+}
+finalize_sass_context(ctx, RETVAL, err);
+sass_delete_file_context(file_ctx);
 ```
 
 It is recommended to only use the functional API and not access the structs directly!
