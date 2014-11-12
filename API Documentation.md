@@ -278,7 +278,7 @@ enum Sass_Input_Style {
 // simple linked list
 struct string_list {
   string_list* next;
-  char*        string;
+  char* string;
 };
 
 // sass config options structure
@@ -399,12 +399,12 @@ enum Sass_Compiler_State {
 struct Sass_Compiler {
   // progress status
   Sass_Compiler_State state;
-  // must be Sass::Block
-  void*         root;
-  // must be Sass::Context
-  void*         cpp_ctx;
   // original c context
   Sass_Context* c_ctx;
+  // Sass::Context
+  void* cpp_ctx;
+  // Sass::Block
+  void* root;
 };
 ```
 
