@@ -2,13 +2,13 @@
 
 ## Usage
 
-```
+```C
 #include "sass_context.h"
 ```
 
 The old interface may still work
 
-```
+```C
 #include "sass_interface.h"
 ```
 
@@ -16,7 +16,7 @@ The old interface may still work
 
 Data is stored internally in structs:
 
-```
+```C
 struct sass_options;
 struct sass_context : sass_options;
 struct sass_file_context : sass_context;
@@ -46,37 +46,37 @@ Be aware that `libsass` does not write the output file itself. This option merel
 
 ### sass_options
 
-```
+```C
 // Precision for fractional numbers
 int precision;
 ```
-```
+```C
 // Output style for the generated css code
 // A value from above SASS_STYLE_* constants
 int output_style;
 ```
-```
+```C
 // Emit comments in the generated CSS indicating
 // the corresponding source line.
 bool source_comments;
 ```
-```
+```C
 // embed sourceMappingUrl as data uri
 bool source_map_embed;
 ```
-```
+```C
 // embed include contents in maps
 bool source_map_contents;
 ```
-```
+```C
 // Disable sourceMappingUrl in css output
 bool omit_source_map_url;
 ```
-```
+```C
 // Treat source_string as sass (as opposed to scss)
 bool is_indented_syntax_src;
 ```
-```
+```C
 // The input path is used for source map
 // generating. It can be used to define
 // something with string compilation or to
@@ -85,53 +85,53 @@ bool is_indented_syntax_src;
 // to the input file on file contexts.
 char* input_path;
 ```
-```
+```C
 // The output path is used for source map
 // generating. Libsass will not write to
 // this file, it is just used to create
 // information in source-maps etc.
 char* output_path;
 ```
-```
+```C
 // For the image-url Sass function
 char* image_path;
 ```
-```
+```C
 // Colon-separated list of paths
 // Semicolon-separated on Windows
 char* include_path;
 ```
-```
+```C
 // Additional include paths
 // Must be null delimited
 char** include_paths;
 ```
-```
+```C
 // Path to source map file
 // Enables the source map generating
 // Used to create sourceMappingUrl
 char* source_map_file;
 ```
-```
+```C
 // Custom functions that can be called from sccs code
 Sass_C_Function_List c_functions;
 ```
-```
+```C
 // Callback to overload imports
 Sass_C_Import_Callback importer;
 ```
 
 ### sass_context
 
-```
+```C
 // generated output data
 char* output_string;
 ```
-```
+```C
 // generated source map json
 char* source_map_string;
 ```
-```
+```C
 // error status
 int error_status;
 char* error_json;
@@ -141,28 +141,28 @@ char* error_path;
 size_t error_line;
 size_t error_column;
 ```
-```
+```C
 // report imported files
 char** included_files;
 ```
 
 ### sass_file_context
 
-```
+```C
 // no additional fields required
 // input_path is already on options
 ```
 
 ### sass_data_context
 
-```
+```C
 // provided source string
 const char* source_string;
 ```
 
 ## Sass_Context API
 
-```
+```C
 // Forward declaration
 struct Sass_Compiler;
 
@@ -266,7 +266,7 @@ void sass_option_push_include_path (struct Sass_Options* options, const char* pa
 
 ### Internal Sass_Context struct
 
-```
+```C
 // Input behaviours
 enum Sass_Input_Style {
   SASS_CONTEXT_NULL,
@@ -410,7 +410,7 @@ struct Sass_Compiler {
 
 ## Sass_Value API
 
-```
+```C
 // Forward declaration
 union Sass_Value;
 
@@ -510,7 +510,7 @@ void sass_delete_value (union Sass_Value* val);
 
 ### Internal Sass_Value struct
 
-```
+```C
 struct Sass_Unknown {
   enum Sass_Tag tag;
 };
@@ -582,7 +582,7 @@ struct Sass_MapPair {
 
 ## Sass_C_Function API
 
-```
+```C
 // Forward declaration
 struct Sass_C_Import_Descriptor;
 
@@ -645,7 +645,7 @@ void* sass_function_get_cookie (Sass_C_Function_Callback fn);
 
 ### Internal Sass_C_Function structs
 
-```
+```C
 // External import entry
 struct Sass_Import {
   char* path;
@@ -670,7 +670,7 @@ struct Sass_C_Function_Descriptor {
 ## Example from [`perl-libsass`] [1]
 
 ### init_sass_options
-```
+```C
 SV** input_path_sv          = hv_fetchs(perl_options, "input_path",           false);
 SV** output_path_sv         = hv_fetchs(perl_options, "output_path",          false);
 SV** output_style_sv        = hv_fetchs(perl_options, "output_style",         false);
@@ -704,7 +704,7 @@ if (importer_sv) { sass_option_set_importer(sass_options, sass_make_importer(sas
 
 ### compile_sass_file 
 
-```
+```C
 struct Sass_Data_Context* data_ctx = sass_make_data_context(input_string);
 struct Sass_Context* ctx = sass_data_context_get_context(data_ctx);
 struct Sass_Options* ctx_opt = sass_context_get_options(ctx);
@@ -714,8 +714,9 @@ finalize_sass_context(ctx, RETVAL, err);
 sass_delete_data_context(data_ctx);
 ```
 
-Or if you only want to query `included_files`
-```
+Or if you only want to query `included_files`:
+
+```C
 struct Sass_File_Context* file_ctx = sass_make_file_context(input_path);
 struct Sass_Context* ctx = sass_file_context_get_context(file_ctx);
 struct Sass_Options* ctx_opt = sass_context_get_options(ctx);
