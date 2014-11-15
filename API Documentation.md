@@ -733,7 +733,7 @@ finalize_sass_context(ctx, RETVAL, err);
 sass_delete_file_context(file_ctx);
 ```
 
-### Custom importer
+### sass_importer
 
 ```
 struct Sass_Import** sass_importer(const char* url, void* cookie)
