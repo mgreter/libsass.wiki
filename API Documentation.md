@@ -735,7 +735,7 @@ sass_delete_file_context(file_ctx);
 
 ### sass_importer
 
-```
+```C
 struct Sass_Import** sass_importer(const char* url, void* cookie)
 {
   struct Sass_Import** incs = sass_make_import_list(2);
