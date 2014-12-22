@@ -47,7 +47,7 @@ gem install minitap
 Including the libsass version
 --
 
-There is a function in `libsass` to query the actual version. To do this the version has to be defined at compile time. This is actually done by defining a C macro, which can be done by calling `g++ -DLIBSASS_VERSION="\"x.y.z.\""`. The two quotes are necessary, since it needs to end up as a valid C string. Normally you do not need to do anything if you use the makefiles or autotools. They will try to fetch the version via git directly. If you only have the sources without the git repo, you can pass the version as an evironment variable:
+There is a function in `libsass` to query the current version. To do this the version has to be defined at compile time. This is actually done by defining a C macro, which can be done by calling `g++ -DLIBSASS_VERSION="\"x.y.z.\""`. The two quotes are necessary, since it needs to end up as a valid C string. Normally you do not need to do anything if you use the makefiles or autotools. They will try to fetch the version via git directly. If you only have the sources without the git repo, you can pass the version as an environment variable:
 
 ```
 export LIBSASS_VERSION="x.y.z."
@@ -58,9 +58,10 @@ Continuous Integration
 
 We use two CI services to automatically test all commits against the latest [spec test-suite] [5].
 
-- [Libsass on Travis-CI (linux)] [7]
-- [Libsass on AppVeyor (windows)] [8]
-
+- [Libsass on Travis-CI (linux)] [7] 
+[![Build Status](https://travis-ci.org/sass/libsass.png?branch=master)](https://travis-ci.org/sass/libsass)
+- [Libsass on AppVeyor (windows)] [8] 
+[![Build status](https://ci.appveyor.com/api/projects/status/fygd59bg9neny8qt/branch/master?svg=true)](https://ci.appveyor.com/project/mgreter/libsass-513/branch/master)
 
 
 [1]: https://github.com/mgreter/libsass/wiki/Building-with-makefiles
