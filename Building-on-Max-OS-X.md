@@ -1,1 +1,1 @@
-Moved to https://github.com/sass/libsass/wiki/Building-on-Max-OS-X
+Moved to https://github.com/sass/libsass/wiki/Building-on-Mac-OS-X
