@@ -71,7 +71,7 @@ mingw32-make -C libsass test_build
 Open a Visual Studio 2013 command prompt:
 - `VS2013 x86 Native Tools Command Prompt`
 
-Note: When I installed the community edition, I only got the 2012 command prompts. I copied them from the Startmenu to the Desktop and adjusted the paths from `Visual Studio 11.0` to `Visual Studio 12.0`. Since `libsass` uses some `C++11` you need at least a MSVC 2013 compiler (v120)!
+Note: When I installed the community edition, I only got the 2012 command prompts. I copied them from the Startmenu to the Desktop and adjusted the paths from `Visual Studio 11.0` to `Visual Studio 12.0`. Since `libsass` uses some `C++11` you need at least a MSVC 2013 compiler (v120).
 
 ### Get the source
 ```bash
