@@ -63,8 +63,10 @@ libsass.a  libsass.dll  libsass.so
 
 ## Building via Visual Studio Community 2013
 
-Open a Visual Studio command prompt:
-- `VS2012 x86 Native Tools Command Prompt`
+Open a Visual Studio 2013 command prompt:
+- `VS2013 x86 Native Tools Command Prompt`
+
+Note: When I installed the community edition, I only got the 2012 command prompts. I copied them from the Startmenu to the Desktop and adjusted the paths from `Visual Studio 11.0` to `Visual Studio 12.0`.
 
 ### Get the source
 ```bash
@@ -77,11 +79,14 @@ git clone https://github.com/sass/sass-spec.git libsass/sass-spec
 
 ### Compile sassc
 
-You may have to adjust the path for msbuild. Just search for msbuild.exe and use that path instead. It seems to be included in the .net folders too. Not sure why it is not available inside the VS2012 Command Prompt!?
+Sometimes `msbuild` seems not available from the command prompt. Just search for it and add it to the global path. It seems to be included in the .net folders too. 
+
 ```bash
 cd libsass
-set PATH=%PATH%;%PROGRAMFILES%\MSBuild\12.0\Bin
-msbuild /m:4 /p:Configuration=Debug win\libsass.sln
+REM set PATH=%PATH%;%PROGRAMFILES%\MSBuild\12.0\Bin
+msbuild /m:4 /p:Configuration=Release win\libsass.sln
+REM running the spec test-suite manually (needs ruby and minitest gem)
+ruby sass-spec\sass-spec.rb -c win\bin\sassc.exe -s --ignore-todo sass-spec/spec
 cd ..
 ```
 
