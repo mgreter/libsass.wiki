@@ -21,6 +21,10 @@ Windows build support was added very recently and should be considered experimen
 
 - [Building on Windows] [3]
 
+### Building on Max OS X (untested)
+
+People seem to have successfully compiled `libsass` on Mac OS X, but unfortunately we have no official documentation on how this has to be done. It might work by setting clang as the compiler and just calling make. 
+
 ### Building a system library (experimental)
 
 Since `libsass` is a library, it makes sense to install it as a shared library on your system. On linux this means creating a `.so` library via autotools. This should work pretty well already, but we are not yet committed to keep the ABI 100% stable. This should be the case once we increase the version number for the library to 1.0.0 or higher. On Windows you should be able get a `dll` by creating a shared build with MinGW. There is currently no target in the MSVC project files to do this.
@@ -31,6 +35,16 @@ Why not using CMake?
 --
 
 There were some efforts to get `libsass` to compile with CMake, which should make it easier to create build files for linux and windows. Unfortunately this was not completed. But we are certainly open for PRs!
+
+Compiling with clang instead of gcc
+--
+
+To use clang you just need to set the appropriate environment variables:
+
+```bash
+export CC=/usr/bin/clang
+export CXX=/usr/bin/clang++
+```
 
 Running the spec test-suite
 --
