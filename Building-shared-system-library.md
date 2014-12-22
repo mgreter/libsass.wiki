@@ -23,13 +23,13 @@ cd ..
 
 This should install these files
 ```bash
-$ ls -la /usr/lib/libsass.*
+# $ ls -la /usr/lib/libsass.*
 /usr/lib/libsass.a
 /usr/lib/libsass.la
 /usr/lib/libsass.so -> libsass.so.0.0.9
 /usr/lib/libsass.so.0 -> libsass.so.0.0.9
 /usr/lib/libsass.so.0.0.9
-$ ls -la /usr/include/sass*
+# $ ls -la /usr/include/sass*
 /usr/include/sass.h
 /usr/include/sass2scss.h
 /usr/include/sass_context.h
