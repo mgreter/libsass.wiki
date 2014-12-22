@@ -32,7 +32,42 @@ Why not using CMake?
 
 There were some efforts to get `libsass` to compile with CMake, which should make it easier to create build files for linux and windows. Unfortunately this was not completed. But we are certainly open for PRs!
 
+Running the spec test-suite
+--
+
+We constantly and automatically test `libsass` against the official [spec test-suite] [5]. To do this we need to have a test-runner (which is written in ruby) and a command-line tool ([`sassc`] [6]) to run the tests. Therefore we need to additionally compile `sassc`. To do this, the build files of all three projects need to work together. This may not have the same quality for all build flavors. You definitely need to have ruby installed (version 1.9 seems to cause problems at least on windows). You also need some gems installed:
+
+```bash
+ruby -v
+gem install minitest
+# should be optional
+gem install minitap
+```
+
+Including the libsass version
+--
+
+There is a function in `libsass` to query the actual version. To do this the version has to be defined at compile time. This is actually done by defining a C macro, which can be done by calling `g++ -DLIBSASS_VERSION="\"x.y.z.\""`. The two quotes are necessary, since it needs to end up as a valid C string. Normally you do not need to do anything if you use the makefiles or autotools. They will try to fetch the version via git directly. If you only have the sources without the git repo, you can pass the version as an evironment variable:
+
+```
+export LIBSASS_VERSION="x.y.z."
+```
+
+Continuous Integration
+--
+
+We use two CI services to automatically test all commits against the latest [spec test-suite] [5].
+
+- [Libsass on Travis-CI (linux)] [7]
+- [Libsass on AppVeyor (windows)] [8]
+
+
+
 [1]: https://github.com/mgreter/libsass/wiki/Building-with-makefiles
 [2]: https://github.com/mgreter/libsass/wiki/Building-with-autotools
 [3]: https://github.com/mgreter/libsass/wiki/Building-on-Windows
 [4]: https://github.com/mgreter/libsass/wiki/Building-shared-system-library
+[5]: https://github.com/sass/sass-spec
+[6]: https://github.com/sass/sassc
+[7]: https://travis-ci.org/sass/libsass
+[8]: https://ci.appveyor.com/project/mgreter/libsass-513
