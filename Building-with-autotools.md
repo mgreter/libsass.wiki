@@ -33,12 +33,12 @@ make -C libsass -j5
 ```
 
 ### Install the library
-The library will be installed to the location given as `prefix` to `configure`. This is standard behavior for autotools and not `libsass` specific. See below for a complete list of all options for `configure`.
+The library will be installed to the location given as `prefix` to `configure`. This is standard behavior for autotools and not `libsass` specific.
 ```bash
 make -C libsass -j5 install
 ```
 
-### Configuration options
+### Configure options
 The `configure` script is created by autotools. To get an overview of available options you can call `./configure --help`. When you execute this script, it will create specific makefiles, which you then use via the regular make command.
 
 There are some `libsass` specific options:
