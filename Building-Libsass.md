@@ -70,6 +70,6 @@ We use two CI services to automatically test all commits against the latest [spe
 [4]: https://github.com/mgreter/libsass/wiki/Building-shared-system-library
 [5]: https://github.com/sass/sass-spec
 [6]: https://github.com/sass/sassc
-[7]: https://travis-ci.org/sass/libsass
-[8]: https://ci.appveyor.com/project/mgreter/libsass-513
+[7]: https://github.com/sass/libsass/blob/master/.travis.yml
+[8]: https://github.com/sass/libsass/blob/master/appveyor.yml
 [9]: https://github.com/mgreter/libsass/wiki/Implementations
