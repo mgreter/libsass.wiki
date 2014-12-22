@@ -30,7 +30,8 @@ REM C:\MinGW\msys\1.0\msys.bat
 cmd
 ```
 
-Execute it and make sure that the following commands are available: `git`, `mingw32-make`, `rm` and `gcc`! Once this is all set, you should be ready to compile `libsass`!
+Execute it and make sure these commands are available: `git`, `mingw32-make`, `rm` and `gcc`!
+Once this is all set, you should be ready to compile `libsass`!
 
 ### Get the sources
 
