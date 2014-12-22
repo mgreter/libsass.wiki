@@ -1,6 +1,9 @@
 Building on Max OS X
 ==
 
+To install libsass, make sure the OS X build tools are installed:
+
+    xcode-select --install
 
 ## Homebrew
 
@@ -19,9 +22,5 @@ To use `libsass.pc`, make sure this path is in your `PKG_CONFIG_PATH`
     export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
 
 ## Manually
-
-You will want to make sure your build tools for OS X are installed.
-
-    xcode-select --install
 
 See the linux instructions [[Building-with-autotools]] or [[Building-with-makefiles]]
