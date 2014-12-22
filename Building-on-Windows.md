@@ -46,7 +46,7 @@ git clone https://github.com/sass/sass-spec.git libsass/sass-spec
 
 `libsass` can be built and linked as a `static` or as a `shared` library. The default is `static`. To change it you can set the `BUILD` environment variable:
 
-```bash
+```bat
 set BUILD="shared"
 ```
 
@@ -59,6 +59,11 @@ mingw32-make -C libsass
 ```bash
 $ ls libsass/lib
 libsass.a  libsass.dll  libsass.so
+```
+
+### Run the spec test-suite
+```bash
+mingw32-make -C libsass test_build
 ```
 
 ## Building via Visual Studio Community 2013
@@ -81,7 +86,7 @@ git clone https://github.com/sass/sass-spec.git libsass/sass-spec
 
 Sometimes `msbuild` seems not available from the command prompt. Just search for it and add it to the global path. It seems to be included in the .net folders too. 
 
-```bash
+```bat
 cd libsass
 REM set PATH=%PATH%;%PROGRAMFILES%\MSBuild\12.0\Bin
 msbuild /m:4 /p:Configuration=Release win\libsass.sln
