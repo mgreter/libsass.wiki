@@ -31,11 +31,6 @@ Since `libsass` is a library, it makes sense to install it as a shared library o
 
 - [Building shared system library] [4]
 
-Why not using CMake?
---
-
-There were some efforts to get `libsass` to compile with CMake, which should make it easier to create build files for linux and windows. Unfortunately this was not completed. But we are certainly open for PRs!
-
 Compiling with clang instead of gcc
 --
 
@@ -77,6 +72,10 @@ We use two CI services to automatically test all commits against the latest [spe
 - [Libsass on AppVeyor (windows)] [8] 
 [![Build status](https://ci.appveyor.com/api/projects/status/fygd59bg9neny8qt/branch/master?svg=true)](https://ci.appveyor.com/project/mgreter/libsass-513/branch/master)
 
+Why not using CMake?
+--
+
+There were some efforts to get `libsass` to compile with CMake, which should make it easier to create build files for linux and windows. Unfortunately this was not completed. But we are certainly open for PRs!
 
 [1]: https://github.com/mgreter/libsass/wiki/Building-with-makefiles
 [2]: https://github.com/mgreter/libsass/wiki/Building-with-autotools
