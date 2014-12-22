@@ -25,6 +25,8 @@ Windows build support was added very recently and should be considered experimen
 
 Since `libsass` is a library, it makes sense to install it as a shared library on your system. On linux this means creating a `.so` library via autotools. This should work pretty well already, but we are not yet committed to keep the ABI 100% stable. This should be the case once we increase the version number for the library to 1.0.0 or higher. On Windows you should be able get a `dll` by creating a shared build with MinGW. There is currently no target in the MSVC project files to do this.
 
+- [Building shared system library] [4]
+
 Why not using CMake?
 --
 
@@ -33,3 +35,4 @@ There were some efforts to get `libsass` to compile with CMake, which should mak
 [1]: https://github.com/mgreter/libsass/wiki/Building-with-makefiles
 [2]: https://github.com/mgreter/libsass/wiki/Building-with-autotools
 [3]: https://github.com/mgreter/libsass/wiki/Building-on-Windows
+[4]: https://github.com/mgreter/libsass/wiki/Building-shared-system-library
