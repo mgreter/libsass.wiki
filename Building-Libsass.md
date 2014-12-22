@@ -1,7 +1,7 @@
 Building Libsass
 ==
 
-`libsass` is only a library and does not do much on its own. You need an implementation that you can use from the [command line]. Or some [bindings] to use it within your favorite programming language.
+`libsass` is only a library and does not do much on its own. You need an implementation that you can use from the [command line]. Or some [bindings](Implementations) to use it within your favorite programming language.
 
 Building on different Operating Systems
 --
@@ -72,3 +72,4 @@ We use two CI services to automatically test all commits against the latest [spe
 [6]: https://github.com/sass/sassc
 [7]: https://travis-ci.org/sass/libsass
 [8]: https://ci.appveyor.com/project/mgreter/libsass-513
+[9]: https://github.com/mgreter/libsass/wiki/Implementations
