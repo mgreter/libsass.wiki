@@ -26,6 +26,22 @@ It's deprecated and incompatible with this documentation, use `sass_context.h`!
 #include "sass_interface.h"
 ```
 
+## Basic C Example
+
+```C
+#include <stdio.h>
+#include "sass_context.h"
+
+void main()
+{
+  printf("using libsass %s\n", libsass_version());
+}
+```
+
+```bash
+gcc -Wall version.c -o version && ./version
+```
+
 ## Implementation Samples
 
 - [[Sample code for Sass Context|API-Sass-Context-Example]]
