@@ -72,10 +72,10 @@ The most important is your sass file (or string of sass code).  With this, you w
 Everything is stored in structs:
 
 ```C
-struct sass_options;
-struct sass_context : sass_options;
-struct sass_file_context : sass_context;
-struct sass_data_context : sass_context;
+struct Sass_Options;
+struct Sass_Context : Sass_Options;
+struct Sass_File_context : Sass_Context;
+struct Sass_Data_context : Sass_Context;
 ```
 
 This mirrors very well how `libsass` uses these structures.
