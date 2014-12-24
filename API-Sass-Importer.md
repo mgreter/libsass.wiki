@@ -10,10 +10,6 @@ struct Sass_Import* import = sass_make_import(path, path, source, srcmap)
 sass_import_set_list_entry(rv, 0, import)
 ```
 
-## Example
-
-- [[Custom Importer Example|API-Sass-Importer-Example]]
-
 ## Sass Importer API
 
 ```C
