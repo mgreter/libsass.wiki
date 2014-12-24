@@ -3,9 +3,9 @@ Custom functions are used to define new functions callable by Sass code. They ar
 ## Special signatures
 
 - `*` - Fallback implementation
-- `@warn` - Overload warning statements
-- `@debug` - Overload debug statements
+- `@warn` - Overload warn statements
 - `@error` - Overload error statements
+- `@debug` - Overload debug statements
 
 Note: The fallback implementation will be given the name of the called function as the first argument, before all the original function arguments. These features are pretty new and should be considered experimental.
 
