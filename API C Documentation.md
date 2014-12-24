@@ -116,8 +116,9 @@ The proof is in the pudding, so we have highlighted a few implementations that s
 
 We use a functional API to make dynamic linking more robust and future compatible. The API is not yet 100% stable, so we do not yet guarantee ABI forward compatibility. We will do so, once we increase the shared library version above 1.0.
 
-## Documenting API internals
+## Internal Structs
 
 - [[Sass Context Internals|API-Sass-Context-Internal]]
 - [[Sass Value Internals|API-Sass-Value-Internal]]
 - [[Sass Function Internals|API-Sass-Function-Internal]]
+- [[Sass Importer Internals|API-Sass-Importer-Internal]]
