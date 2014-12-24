@@ -6,7 +6,7 @@ You actually have to return a list of imports, since some importers may want to 
 
 ```C
 struct Sass_Import** rv = sass_make_import_list(1);
-rv[0] = sass_make_import(path, path, source, srcmap);
+rv[0] = sass_make_import(rel, abs, source, srcmap);
 ```
 
 ## Sass Importer API
