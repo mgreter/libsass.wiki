@@ -1,6 +1,6 @@
 ## Example main.c
 
-```
+```C
 #include <stdio.h>
 #include "sass_context.h"
 
