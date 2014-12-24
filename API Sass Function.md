@@ -9,6 +9,12 @@ Custom functions are used to define new functions callable by Sass code. They ar
 
 Note: The fallback implementation will be given the name of the called function as the first argument, before all the original function arguments. These features are pretty new and should be considered experimental.
 
+### Basic Usage
+
+```C
+#include "sass_functions.h"
+```
+
 ## Sass Function API
 
 ```C
