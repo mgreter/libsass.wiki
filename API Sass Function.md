@@ -9,10 +9,6 @@ Custom functions are used to define new functions callable by Sass code. They ar
 
 Note: The fallback implementation will be given the name of the called function as the first argument, before all the original function arguments. These features are pretty new and should be considered experimental.
 
-## Example
-
-- [[Custom Function Example|API-Sass-Function-Example]]
-
 ## Sass Function API
 
 ```C
@@ -38,3 +34,8 @@ const char* sass_function_get_signature (Sass_C_Function_Callback fn);
 Sass_C_Function sass_function_get_function (Sass_C_Function_Callback fn);
 void* sass_function_get_cookie (Sass_C_Function_Callback fn);
 ```
+
+### More links
+
+- [[Sass Function Example|API-Sass-Function-Example]]
+- [[Sass Function Internal|API-Sass-Function-Internal]]
