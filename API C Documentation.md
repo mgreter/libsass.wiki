@@ -80,10 +80,10 @@ struct sass_data_context : sass_context;
 
 This mirrors very well how `libsass` uses these structures.
 
-- `sass_options` holds everything you feed in before the compilation. It also hosts `input_path` and `output_path` options, because they are used to generate/calculate relative links in source-maps. The `input_path` is shared with `sass_file_context`.
-- `sass_context` holds all the data returned by the compilation step. 
-- `sass_file_context` is a specific implementation that requires no additional fields
-- `sass_data_context` is a specific implementation that adds the `input_source` field
+- `Sass_Options` holds everything you feed in before the compilation. It also hosts `input_path` and `output_path` options, because they are used to generate/calculate relative links in source-maps. The `input_path` is shared with `Sass_File_Context`.
+- `Sass_Context` holds all the data returned by the compilation step. 
+- `Sass_File_Context` is a specific implementation that requires no additional fields
+- `Sass_Data_Context` is a specific implementation that adds the `input_source` field
 
 Structs can be down-casted to access `context` or `options`!
 
@@ -91,7 +91,7 @@ Structs can be down-casted to access `context` or `options`!
 
 ### input_path
 
-The `input_path` is part of `sass_options`, but it also is the main option for `sass_file_context`. It is also used to generate relative file links in source-maps. Therefore it is pretty usefull to pass this information if you have a `sass_data_context` and know the original path.
+The `input_path` is part of `Sass_Options`, but it also is the main option for `Sass_File_Context`. It is also used to generate relative file links in source-maps. Therefore it is pretty usefull to pass this information if you have a `Sass_Data_Context` and know the original path.
 
 ### output_path
 
