@@ -129,7 +129,7 @@ char** included_files;
 const char* source_string;
 ```
 
-## Sass_Context API
+### Sass_Context API
 
 ```C
 // Forward declaration
