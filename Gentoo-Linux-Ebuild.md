@@ -91,7 +91,7 @@ int main( int argc, const char* argv[] )
 ```bash
 gcc -c main.c -o main.o
 gcc -o sample main.o -lsass
-$ ./sample styles.scss
+./sample styles.scss
 ```
 
 ## Sample version.c
@@ -109,6 +109,5 @@ void main()
 ```bash
 gcc -c version.c -o version.o
 gcc -o version version.o -lsass
-$ ./version
-version: 3.1.0-beta
+./version => "version: 3.1.0-beta"
 ```
