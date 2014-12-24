@@ -7,7 +7,7 @@
 
 struct Sass_Import** sass_importer(const char* url, const char* prev, void* cookie)
 {
-  struct Sass_Import** list = sass_make_import_list(1);
+  struct Sass_Import** list = sass_make_import_list(2);
   const char* local = "local { color: green; }";
   const char* remote = "remote { color: red; }";
   list[0] = sass_make_import_entry("/tmp/styles.scss", strdup(local), 0);
