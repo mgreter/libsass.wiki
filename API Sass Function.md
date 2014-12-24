@@ -1,10 +1,3 @@
-This package implements two aspects
-
-- Custom Function
-- Custom Importer
-
-## Custom Function
-
 Custom functions are used to define new functions callable by Sass code. They are also used to overload debug or error statements. You can also define a fallback function, which is called for every unknown function found in the Sass code. Functions get passed zero or more `Sass_Values` and they must also return a `Sass_Value`. Return a `Sass_Error` if you want to signal an error.
 
 ## Special prototypes
@@ -16,10 +9,9 @@ Custom functions are used to define new functions callable by Sass code. They ar
 
 Note: The fallback implementation will be given the name of the called function as the first argument, before all the original function arguments. These features are pretty new and should be considered experimental.
 
-## Examples
+## Example
 
 - [[Custom Function Example|API-Sass-Function-Example]]
-- [[Custom Importer Example|API-Sass-Import-Example]]
 
 ## Sass_C_Function API
 
