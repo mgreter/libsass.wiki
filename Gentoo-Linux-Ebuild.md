@@ -93,3 +93,22 @@ gcc -c main.c -o main.o
 gcc -o sample main.o -lsass
 ./sample styles.scss
 ```
+
+## Sample version.c
+```C
+#include <stdio.h>
+#include "sass_context.h"
+
+void main()
+{
+  printf("version: %s\n", libsass_version());
+}
+```
+
+## Compile version.c
+```bash
+gcc -c version.c -o version.o
+gcc -o version version.o -lsass
+$ ./version
+version: 3.1.0-beta
+```
