@@ -1,4 +1,4 @@
-Sass values are use to pass internal Sass values between the implementer and libsass. Sass knows various different value types (including arrays and hash maps). If you implement a binding to another programming language, you have to find a way to convert Sass values between the targeted language and C.
+Sass_Values` are used to pass values and their types between the implementer and libsass. Sass knows various different value types (including nested arrays and hash-maps). If you implement a binding to another programming language, you have to find a way to convert Sass values between the targeted language and C.
 
 ```C
 // Forward declaration
