@@ -1,3 +1,19 @@
+`Sass_Functions` are used to define new functions callable by Sass code. They are also used to implement custom importers or to overload debug or error calls. There is also a way to define a generic custom function, which is called for every unknown function found in the Sass code.
+
+## Special prototypes
+
+- `*` - Fallback implementation*
+- `@warn` - Overload warning statements
+- `@debug` - Overload debug statements
+- `@error` - Overload error statements
+
+* The fallback implementation will be given the name of the function as the first argument, before all the original function arguments. These features are pretty new and should be considered experimental.
+
+## Examples
+
+- [[Custom Function Example|API-Sass-Function-Example]]
+- [[Custom Importer Example|API-Sass-Import-Example]]
+
 ## Sass_C_Function API
 
 ```C
