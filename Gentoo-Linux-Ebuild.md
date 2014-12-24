@@ -91,7 +91,7 @@ int main( int argc, const char* argv[] )
 ```bash
 gcc -c main.c -o main.o
 gcc -o sample main.o -lsass
-./sample styles.scss
+$ ./sample styles.scss
 ```
 
 ## Sample version.c
