@@ -1,3 +1,10 @@
+Sass Contexts come in two flavors:
+
+- `Sass_File_Context`
+- `Sass_Data_Context`
+
+First you create a context suitable for your input data. Then configure some options if you're not happy with their defaults. Finally call the compile step and fetch the result back from the context.
+
 ### sass_options
 
 ```C
