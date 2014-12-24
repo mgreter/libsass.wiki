@@ -26,6 +26,13 @@ It's deprecated and incompatible with this documentation, use `sass_context.h`!
 #include "sass_interface.h"
 ```
 
+## Implementation Samples
+
+- [[Sample code for Sass Context|API-Sass-Context-Example]]
+- [[Sample code for Sass Value|API-Sass-Value-Example]]
+- [[Sample code for Sass Function|API-Sass-Function-Example]]
+- [[Sample code for Sass Importer|API-Sass-Importer-Example]]
+
 ## Compiling your code
 
 The most important is your sass file (or string of sass code).  With this, you will want to start a libsass compiler.  Here is some pseudocode describing the process.  The compiler has two different modes: direct input as a string with `Sass_Data_Context` or libsass will do file reading for you by using `Sass_File_Context`.  See the code for a list of options available [[Sass_Options|https://github.com/sass/libsass/blob/85bccf2/sass_context.cpp#L31]]
@@ -96,14 +103,6 @@ The `input_path` is part of `Sass_Options`, but it also is the main option for `
 **output_path**
 
 Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate links in source-maps. The file has to be written to the disk by the binding/implementation. If the `output_path` is omitted, `libsass` tries to extrapolate one from the `input_path` by replacing (or adding) the file ending with `.css`.
-
-## Implementation Samples
-
-We have created some minimal code samples:
-
-- [[Minimal sample for Sass Context|API-Sass-Context-Example]]
-- [[Minimal sample for Sass Value|API-Sass-Value-Example]]
-- [[Minimal sample for Sass Functions|API-Sass-Function-Example]]
 
 ## Real-World Implementations
 
