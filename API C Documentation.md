@@ -3,8 +3,8 @@
 Libsass wouldn't be much good without a way to interface with it. These interface documentations describe the various functions and data structures available to implementers. They are split up over three major components, which have all their own source files (plus some common functionality).
 
 - [[Sass Context|API-Sass-Context]] - Trigger and handle the main Sass compilation
-- [[Sass Values|API-Sass-Values]] - Exchange values and its format with libsass
-- [[Sass Functions|API-Sass-Functions]] - Get invoked by libsass for functions or imports
+- [[Sass Value|API-Sass-Value]] - Exchange values and its format with libsass
+- [[Sass Function|API-Sass-Function]] - Get invoked by libsass for functions or imports
 
 ## Basic usage
 
@@ -65,8 +65,7 @@ The most important is your sass file (or string of sass code).  With this, you w
     // Release memory dedicated to the C compiler
     sass_delete_compiler(compiler)
 
-
-## Internals
+## Context Overview
 
 Data is stored internally in structs:
 
@@ -100,9 +99,9 @@ Be aware that `libsass` does not write the output file itself. This option merel
 
 We have created some minimal code samples:
 
-- [[Minimal sample for Sass Values|API-Sass-Values-Example]]
 - [[Minimal sample for Sass Context|API-Sass-Context-Example]]
-- [[Minimal sample for Sass Functions|API-Sass-Functions-Example]]
+- [[Minimal sample for Sass Value|API-Sass-Value-Example]]
+- [[Minimal sample for Sass Functions|API-Sass-Function-Example]]
 
 ## Real-World Implementations
 
