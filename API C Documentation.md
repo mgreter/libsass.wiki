@@ -42,7 +42,7 @@ int main() {
 gcc -Wall version.c -lsass -o version && ./version
 ```
 
-## Implementation Samples
+## More C Examples
 
 - [[Sample code for Sass Context|API-Sass-Context-Example]]
 - [[Sample code for Sass Value|API-Sass-Value-Example]]
