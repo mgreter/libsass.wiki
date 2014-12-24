@@ -3,8 +3,6 @@ Sass Contexts come in two flavors:
 - `Sass_File_Context`
 - `Sass_Data_Context`
 
-First you create a context suitable for your input data. Then configure some options if you're not happy with their defaults. Finally call the compile step and fetch the result back from the context.
-
 ### sass_options
 
 ```C
@@ -220,11 +218,18 @@ size_t sass_context_get_error_column (struct Sass_Context* ctx);
 const char* sass_context_get_source_map_string (struct Sass_Context* ctx);
 char** sass_context_get_included_files (struct Sass_Context* ctx);
 
-
-// Setters for specific data context option
-// const char* sass_data_context_get_source_string (struct Sass_Data_Context* ctx);
-void sass_data_context_set_source_string (struct Sass_Data_Context* ctx, char* source_string);
+// Take ownership of memory (value on context is set to 0)
+char* sass_context_take_error_json (struct Sass_Context* ctx);
+char* sass_context_take_error_message (struct Sass_Context* ctx);
+char* sass_context_take_error_file (struct Sass_Context* ctx);
+char* sass_context_take_output_string (struct Sass_Context* ctx);
+char* sass_context_take_source_map_string (struct Sass_Context* ctx);
 
 // Push function for include paths (no manipulation support for now)
 void sass_option_push_include_path (struct Sass_Options* options, const char* path);
 ```
+
+### More links
+
+- [[Sass Context Examples|API-Sass-Context-Example]]
+- [[Sass Context Internals|API-Sass-Context-Internal]]
