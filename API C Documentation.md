@@ -32,14 +32,14 @@ It's deprecated and incompatible with this documentation, use `sass_context.h`!
 #include <stdio.h>
 #include "sass_context.h"
 
-void main()
-{
-  printf("using libsass %s\n", libsass_version());
+int main() {
+  puts(libsass_version());
+  return 0;
 }
 ```
 
 ```bash
-gcc -Wall version.c -o version && ./version
+gcc -Wall version.c -lsass -o version && ./version
 ```
 
 ## Implementation Samples
