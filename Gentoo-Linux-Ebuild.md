@@ -25,36 +25,68 @@ src_prepare() {
 
 ```
 
-## main.cpp
-```C
+## www-misc/sassc/sassc-9999.ebuild
+```ebuild
+# Copyright 2010-2011 Gentoo Foundation
+# Distributed under the terms of the GNU General Public License v2
+# $Header: $
+EAPI=4
 
-#include <stdio.h>
-#ToDo: use new API "sass_context.h"
-#include "libsass/sass_interface.h"
+inherit eutils git-2 autotools
 
-int main()
-{
-    sass_file_context *ctx = sass_new_file_context();
+DESCRIPTION="Command Line Tool for libsass."
+HOMEPAGE="http://libsass.org/"
+EGIT_PROJECT='sassc'
+EGIT_REPO_URI="https://github.com/sass/sassc.git"
+LICENSE="MIT"
+SLOT="0"
+KEYWORDS=""
+IUSE=""
+DEPEND="www-misc/libsass"
+RDEPEND="${DEPEND}"
+DEPEND="${DEPEND}"
 
-    ctx->input_path = "test.scss";
-
-    int status = sass_compile_file(ctx);
-    if (ctx->error_status == 0) {
-        puts(ctx->output_string);
-    } else {
-        puts(ctx->error_message);
-    }
-
-    sass_free_file_context(ctx);
-
-    return 0;
+src_prepare() {
+   eautoreconf
 }
 
 ```
 
-## compile test
+## Example: main.c
+```C
+#include <stdio.h>
+#include "sass_context.h"
+
+int main( int argc, const char* argv[] )
+{
+
+  // get the input file from first argument or use default
+  const char* input = argc > 1 ? argv[1] : "styles.scss";
+
+  // create the file context and get all related structs
+  struct Sass_File_Context* file_ctx = sass_make_file_context(input);
+  struct Sass_Context* ctx = sass_file_context_get_context(file_ctx);
+  struct Sass_Options* ctx_opt = sass_context_get_options(ctx);
+
+  // context is set up, call the compile step now
+  int status = sass_compile_file_context(file_ctx);
+
+  // print the result or the error to the stdout
+  if (status == 0) puts(sass_context_get_output_string(ctx));
+  else puts(sass_context_get_error_message(ctx));
+
+  // release allocated memory
+  sass_delete_file_context(file_ctx);
+
+  // exit status
+  return status;
+
+}
+```
+
+## compile main.c
 ```bash
-gcc -c main.cpp -o main.o
-g++ -o libsass main.o -lsass
-./libsass
+gcc -c main.c -o main.o
+gcc -o sample main.o -lsass
+./sample styles.scss
 ```
