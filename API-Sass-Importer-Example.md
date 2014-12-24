@@ -53,5 +53,5 @@ Compile importer.c
 gcc -c importer.c -o importer.o
 gcc -o importer importer.o -lsass
 echo "@import 'foobar';" > importer.scss
-./sample importer.scss
+./importer importer.scss
 ```
