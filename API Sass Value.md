@@ -117,3 +117,8 @@ void sass_delete_value (union Sass_Value* val);
 // Make a deep cloned copy of the given sass value
 union Sass_Value* sass_clone_value (const union Sass_Value* val);
 ```
+
+### More links
+
+- [[Sass Value Example|API-Sass-Value-Example]]
+- [[Sass Value Internal|API-Sass-Value-Internal]]
