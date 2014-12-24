@@ -1,4 +1,4 @@
-## Sass_Value API
+Sass values are use to pass internal Sass values between the implementer and libsass. Sass knows various different value types (including arrays and hash maps). If you implement a binding to another programming language, you have to find a way to convert Sass values between the targeted language and C.
 
 ```C
 // Forward declaration
@@ -103,4 +103,7 @@ union Sass_Value* sass_make_warning (const char* msg);
 // Will release memory of all associated Sass_Values
 // Means we will delete recursively for lists and maps
 void sass_delete_value (union Sass_Value* val);
+
+// Make a deep cloned copy of the given sass value
+union Sass_Value* sass_clone_value (const union Sass_Value* val);
 ```
