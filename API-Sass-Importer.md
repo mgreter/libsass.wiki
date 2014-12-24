@@ -11,6 +11,12 @@ rv[0] = sass_make_import(rel, abs, source, srcmap);
 
 Every import will then be included in libsass. You are allowed to only return a file path without any loaded source. This way you can ie. implement rewrite rules for import paths and leave to loading part for libsass.
 
+### Basic Usage
+
+```C
+#include "sass_functions.h"
+```
+
 ## Sass Importer API
 
 ```C
