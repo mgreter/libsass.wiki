@@ -129,6 +129,45 @@ char** included_files;
 const char* source_string;
 ```
 
+### Sass Options API
+
+```C
+// Getters for Context_Option values
+int sass_option_get_precision (struct Sass_Options* options);
+enum Sass_Output_Style sass_option_get_output_style (struct Sass_Options* options);
+bool sass_option_get_source_comments (struct Sass_Options* options);
+bool sass_option_get_source_map_embed (struct Sass_Options* options);
+bool sass_option_get_source_map_contents (struct Sass_Options* options);
+bool sass_option_get_omit_source_map_url (struct Sass_Options* options);
+bool sass_option_get_is_indented_syntax_src (struct Sass_Options* options);
+const char* sass_option_get_input_path (struct Sass_Options* options);
+const char* sass_option_get_output_path (struct Sass_Options* options);
+const char* sass_option_get_image_path (struct Sass_Options* options);
+const char* sass_option_get_include_path (struct Sass_Options* options);
+const char* sass_option_get_source_map_file (struct Sass_Options* options);
+Sass_C_Function_List sass_option_get_c_functions (struct Sass_Options* options);
+Sass_C_Import_Callback sass_option_get_importer (struct Sass_Options* options);
+
+// Setters for Context_Option values
+void sass_option_set_precision (struct Sass_Options* options, int precision);
+void sass_option_set_output_style (struct Sass_Options* options, enum Sass_Output_Style output_style);
+void sass_option_set_source_comments (struct Sass_Options* options, bool source_comments);
+void sass_option_set_source_map_embed (struct Sass_Options* options, bool source_map_embed);
+void sass_option_set_source_map_contents (struct Sass_Options* options, bool source_map_contents);
+void sass_option_set_omit_source_map_url (struct Sass_Options* options, bool omit_source_map_url);
+void sass_option_set_is_indented_syntax_src (struct Sass_Options* options, bool is_indented_syntax_src);
+void sass_option_set_input_path (struct Sass_Options* options, const char* input_path);
+void sass_option_set_output_path (struct Sass_Options* options, const char* output_path);
+void sass_option_set_image_path (struct Sass_Options* options, const char* image_path);
+void sass_option_set_include_path (struct Sass_Options* options, const char* include_path);
+void sass_option_set_source_map_file (struct Sass_Options* options, const char* source_map_file);
+void sass_option_set_c_functions (struct Sass_Options* options, Sass_C_Function_List c_functions);
+void sass_option_set_importer (struct Sass_Options* options, Sass_C_Import_Callback importer);
+
+// Push function for include paths (no manipulation support for now)
+void sass_option_push_include_path (struct Sass_Options* options, const char* path);
+```
+
 ### Sass Context API
 
 ```C
@@ -196,45 +235,6 @@ char* sass_context_take_error_message (struct Sass_Context* ctx);
 char* sass_context_take_error_file (struct Sass_Context* ctx);
 char* sass_context_take_output_string (struct Sass_Context* ctx);
 char* sass_context_take_source_map_string (struct Sass_Context* ctx);
-```
-
-### Sass Options API
-
-```C
-// Getters for Context_Option values
-int sass_option_get_precision (struct Sass_Options* options);
-enum Sass_Output_Style sass_option_get_output_style (struct Sass_Options* options);
-bool sass_option_get_source_comments (struct Sass_Options* options);
-bool sass_option_get_source_map_embed (struct Sass_Options* options);
-bool sass_option_get_source_map_contents (struct Sass_Options* options);
-bool sass_option_get_omit_source_map_url (struct Sass_Options* options);
-bool sass_option_get_is_indented_syntax_src (struct Sass_Options* options);
-const char* sass_option_get_input_path (struct Sass_Options* options);
-const char* sass_option_get_output_path (struct Sass_Options* options);
-const char* sass_option_get_image_path (struct Sass_Options* options);
-const char* sass_option_get_include_path (struct Sass_Options* options);
-const char* sass_option_get_source_map_file (struct Sass_Options* options);
-Sass_C_Function_List sass_option_get_c_functions (struct Sass_Options* options);
-Sass_C_Import_Callback sass_option_get_importer (struct Sass_Options* options);
-
-// Setters for Context_Option values
-void sass_option_set_precision (struct Sass_Options* options, int precision);
-void sass_option_set_output_style (struct Sass_Options* options, enum Sass_Output_Style output_style);
-void sass_option_set_source_comments (struct Sass_Options* options, bool source_comments);
-void sass_option_set_source_map_embed (struct Sass_Options* options, bool source_map_embed);
-void sass_option_set_source_map_contents (struct Sass_Options* options, bool source_map_contents);
-void sass_option_set_omit_source_map_url (struct Sass_Options* options, bool omit_source_map_url);
-void sass_option_set_is_indented_syntax_src (struct Sass_Options* options, bool is_indented_syntax_src);
-void sass_option_set_input_path (struct Sass_Options* options, const char* input_path);
-void sass_option_set_output_path (struct Sass_Options* options, const char* output_path);
-void sass_option_set_image_path (struct Sass_Options* options, const char* image_path);
-void sass_option_set_include_path (struct Sass_Options* options, const char* include_path);
-void sass_option_set_source_map_file (struct Sass_Options* options, const char* source_map_file);
-void sass_option_set_c_functions (struct Sass_Options* options, Sass_C_Function_List c_functions);
-void sass_option_set_importer (struct Sass_Options* options, Sass_C_Import_Callback importer);
-
-// Push function for include paths (no manipulation support for now)
-void sass_option_push_include_path (struct Sass_Options* options, const char* path);
 ```
 
 ### More links
