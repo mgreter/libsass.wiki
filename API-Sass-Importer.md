@@ -2,11 +2,11 @@ Via custom importers you can implement any possible way to import sass styleshee
 
 ## Return value
 
-You actually have to return a list of imports, since some importers may want to import multiple files from one import statement (ie. a glob/star importer). 
+You actually have to return a list of imports, since some importers may want to import multiple files from one import statement (ie. a glob/star importer).  The memory you pass with source and srcmap is taken over by libsass and freed automatically when the import is done.
 
 ```C
 struct Sass_Import** rv = sass_make_import_list(1);
-struct Sass_Import* import = sass_make_import_entry(path, source, srcmap)
+struct Sass_Import* import = sass_make_import(path, path, source, srcmap)
 sass_import_set_list_entry(rv, 0, import)
 ```
 
@@ -43,7 +43,7 @@ void sass_delete_importer (Sass_C_Import_Callback fn);
 struct Sass_Import** sass_make_import_list (size_t length);
 // Creator for a single import entry returned by the custom importer inside the list
 struct Sass_Import* sass_make_import_entry (const char* path, char* source, char* srcmap);
-struct Sass_Import* sass_make_import (const char* path, const char* base, char* source, char* srcmap);
+struct Sass_Import* sass_make_import (const char* rel, const char* abs, char* source, char* srcmap);
 
 // Setters to insert an entry into the import list (you may also use [] access directly)
 // Since we are dealing with pointers they should have a guaranteed and fixed size
@@ -51,8 +51,8 @@ void sass_import_set_list_entry (struct Sass_Import** list, size_t idx, struct S
 struct Sass_Import* sass_import_get_list_entry (struct Sass_Import** list, size_t idx);
 
 // Getters for import entry
-const char* sass_import_get_path (struct Sass_Import*);
-const char* sass_import_get_base (struct Sass_Import*);
+const char* sass_import_get_rel_path (struct Sass_Import*);
+const char* sass_import_get_abs_path (struct Sass_Import*);
 const char* sass_import_get_source (struct Sass_Import*);
 const char* sass_import_get_srcmap (struct Sass_Import*);
 // Explicit functions to take ownership of these items
