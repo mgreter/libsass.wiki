@@ -3,7 +3,7 @@
 Libsass wouldn't be much good without a way to interface with it. These interface documentations describe the various functions and data structures available to implementers. They are split up over three major components, which have all their own source files (plus some common functionality).
 
 - [[Sass Context|API-Sass-Context]] - Trigger and handle the main Sass compilation
-- [[Sass Values|API-Sass-Values]] - Exchange values and representations with libsass
+- [[Sass Values|API-Sass-Values]] - Exchange values and its format with libsass
 - [[Sass Functions|API-Sass-Functions]] - Get invoked by libsass for functions or imports
 
 ## Basic usage
