@@ -13,7 +13,7 @@ Note: The fallback implementation will be given the name of the called function 
 
 - [[Custom Function Example|API-Sass-Function-Example]]
 
-## Sass_C_Function API
+## Sass Function API
 
 ```C
 // Forward declaration
