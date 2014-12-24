@@ -3,7 +3,13 @@ Sass Contexts come in two flavors:
 - `Sass_File_Context`
 - `Sass_Data_Context`
 
-### sass_options
+### Basic Usage
+
+```C
+#include "sass_values.h"
+```
+
+***sass_options***
 
 ```C
 // Precision for fractional numbers
@@ -80,7 +86,7 @@ Sass_C_Function_List c_functions;
 Sass_C_Import_Callback importer;
 ```
 
-### sass_context
+***sass_context***
 
 ```C
 // store context type info
@@ -109,14 +115,14 @@ size_t error_column;
 char** included_files;
 ```
 
-### sass_file_context
+***sass_file_context***
 
 ```C
 // no additional fields required
 // input_path is already on options
 ```
 
-### sass_data_context
+***sass_data_context***
 
 ```C
 // provided source string
