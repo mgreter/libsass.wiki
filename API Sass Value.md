@@ -27,7 +27,7 @@ enum Sass_Separator {
 };
 ```
 
-### Sass_Value API
+### Sass Value API
 
 ```C
 // Forward declaration
