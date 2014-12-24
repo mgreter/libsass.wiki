@@ -1,5 +1,11 @@
 `Sass_Values` are used to pass values and their types between the implementer and libsass. Sass knows various different value types (including nested arrays and hash-maps). If you implement a binding to another programming language, you have to find a way to convert `Sass_Values` between the targeted language and C. `Sass_Values` are currently only used by custom functions.
 
+### Basic Usage
+
+```C
+#include "sass_values.h"
+```
+
 ```C
 // Forward declaration
 union Sass_Value;
@@ -22,7 +28,11 @@ enum Sass_Separator {
   SASS_COMMA,
   SASS_SPACE
 };
+```
 
+### Sass_Value API
+
+```C
 // Return the sass tag for a generic sass value
 // Check is needed before accessing specific values!
 enum Sass_Tag sass_value_get_tag (const union Sass_Value* v);
