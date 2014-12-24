@@ -7,9 +7,6 @@
 ```
 
 ```C
-// Forward declaration
-union Sass_Value;
-
 // Type for Sass values
 enum Sass_Tag {
   SASS_BOOLEAN,
@@ -33,6 +30,9 @@ enum Sass_Separator {
 ### Sass_Value API
 
 ```C
+// Forward declaration
+union Sass_Value;
+
 // Return the sass tag for a generic sass value
 // Check is needed before accessing specific values!
 enum Sass_Tag sass_value_get_tag (const union Sass_Value* v);
