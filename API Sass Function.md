@@ -25,7 +25,6 @@ typedef struct Sass_C_Function_Descriptor (*Sass_C_Function_Callback);
 // Typedef defining custom function prototype and its return value type
 typedef union Sass_Value*(*Sass_C_Function) (const union Sass_Value*, void* cookie);
 
-
 // Creators for sass function list and function descriptors
 Sass_C_Function_List sass_make_function_list (size_t length);
 Sass_C_Function_Callback sass_make_function (const char* signature, Sass_C_Function fn, void* cookie);
