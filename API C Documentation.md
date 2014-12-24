@@ -4,7 +4,8 @@ Libsass wouldn't be much good without a way to interface with it. These interfac
 
 - [[Sass Context|API-Sass-Context]] - Trigger and handle the main Sass compilation
 - [[Sass Value|API-Sass-Value]] - Exchange values and its format with libsass
-- [[Sass Function|API-Sass-Function]] - Get invoked by libsass for functions or imports
+- [[Sass Function|API-Sass-Function]] - Get invoked by libsass for function statments
+- [[Sass Importer|API-Sass-Importer]] - Get invoked by libsass for import statments
 
 ### Basic usage
 
