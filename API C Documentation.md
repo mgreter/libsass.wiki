@@ -6,7 +6,7 @@ Libsass wouldn't be much good without a way to interface with it. These interfac
 - [[Sass Value|API-Sass-Value]] - Exchange values and its format with libsass
 - [[Sass Function|API-Sass-Function]] - Get invoked by libsass for functions or imports
 
-## Basic usage
+### Basic usage
 
 First you will need to include the header file!  
 This will automatically load all other headers too!
@@ -15,9 +15,10 @@ This will automatically load all other headers too!
 #include "sass_context.h"
 ```
 
-## Deprecated usage
+### Deprecated usage
 
-The old API is kept in the source for backward compatibility. It's deprecated and incompatible with this documentation, which focuses on the new API in `sass_context.h`.
+The old API is kept in the source for backward compatibility.  
+It's deprecated and incompatible with this documentation, use `sass_context.h`!
 
 ```C
 // deprecated interface
@@ -65,9 +66,9 @@ The most important is your sass file (or string of sass code).  With this, you w
     // Release memory dedicated to the C compiler
     sass_delete_compiler(compiler)
 
-## Context Overview
+## Sass Context Internals
 
-Data is stored internally in structs:
+Everything is stored in structs:
 
 ```C
 struct sass_options;
@@ -83,7 +84,7 @@ This mirrors very well how `libsass` uses these structures.
 - `sass_file_context` is a specific implementation that requires no additional fields
 - `sass_data_context` is a specific implementation that adds the `input_source` field
 
-Structs can be down-casted to access `context` or `options`.
+Structs can be down-casted to access `context` or `options`!
 
 ## Common Pitfalls
 
