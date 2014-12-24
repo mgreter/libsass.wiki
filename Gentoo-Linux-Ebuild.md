@@ -52,7 +52,7 @@ src_prepare() {
 
 ```
 
-## Example: main.c
+## Example main.c
 ```C
 #include <stdio.h>
 #include "sass_context.h"
@@ -84,7 +84,7 @@ int main( int argc, const char* argv[] )
 }
 ```
 
-## compile main.c
+## Compile main.c
 ```bash
 gcc -c main.c -o main.o
 gcc -o sample main.o -lsass
