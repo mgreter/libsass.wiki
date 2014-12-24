@@ -74,7 +74,7 @@ int main( int argc, const char* argv[] )
   // context is set up, call the compile step now
   int status = sass_compile_file_context(file_ctx);
 
-  // print the result or the error to the stdout
+  // put the result or the error to the console (stdout)
   if (status == 0) puts(sass_context_get_output_string(ctx));
   else puts(sass_context_get_error_message(ctx));
 
