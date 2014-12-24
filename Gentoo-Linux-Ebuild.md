@@ -68,6 +68,9 @@ int main( int argc, const char* argv[] )
   struct Sass_Context* ctx = sass_file_context_get_context(file_ctx);
   struct Sass_Options* ctx_opt = sass_context_get_options(ctx);
 
+  // configure some context options ...
+  sass_option_set_precision(ctx_opt, 10);
+
   // context is set up, call the compile step now
   int status = sass_compile_file_context(file_ctx);
 
