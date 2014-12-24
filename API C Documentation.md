@@ -1,0 +1,117 @@
+## Introduction
+
+Libsass wouldn't be much good without a way to interface with it. These interface documentations describe the various functions and data structures available to implementers. They are split up over three major components, which have all their own source files (plus some common functionality).
+
+- [[Sass Context|API-Sass-Context]] - Trigger and handle the main Sass compilation
+- [[Sass Values|API-Sass-Values]] - Exchange values and representations with libsass
+- [[Sass Functions|API-Sass-Functions]] - Get invoked by libsass for functions or imports
+
+## Basic usage
+
+First you will need to include the header file!  
+This will automatically load all other headers too!
+
+```C
+#include "sass_context.h"
+```
+
+## Deprecated usage
+
+The old interface is still kept in the source for backward compatibility. But it is deprecated and incompatible with this documentation, which focuses on the new API in `sass_context.h`.
+
+```C
+// deprecated interface
+#include "sass_interface.h"
+```
+
+## Compiling your code
+
+The most important is your sass file (or string of sass code).  With this, you will want to start a libsass compiler.  Here is some pseudocode describing the process.  The compiler has two different modes: direct input as a string with `Sass_Data_Context` or libsass will do file reading for you by using `Sass_File_Context`.  See the code for a list of options available [[Sass_Options|https://github.com/sass/libsass/blob/85bccf2/sass_context.cpp#L31]]
+
+**Building a file compiler**
+
+    compiler = sass_make_file_context("file.scss")
+    options = sass_file_context_get_options()
+    sass_option_set_precision(options, 1)
+    sass_option_set_source_comments(options, true)
+
+    sass_file_context_set_options(compiler, options)
+    sass_compiler_parse(compiler)
+    sass_compiler_execute(compiler)
+
+    output = sass_context_get_output_string(compiler)
+    // Retrieve errors during compilation
+    error_status = sass_context_get_error_status(compiler)
+    json_error = sass_context_get_error_json(compiler)
+    // Release memory dedicated to the C compiler
+    sass_delete_compiler(compiler)
+
+**Building a data compiler**
+
+    compiler = sass_make_data_context("div { a { color: blue; } }")
+    options = sass_data_context_get_options()
+    sass_option_set_precision(options, 1)
+    sass_option_set_source_comments(options, true)
+
+    sass_data_context_set_options(compiler, options)
+    sass_compiler_parse(compiler)
+    sass_compiler_execute(compiler)
+
+    output = sass_context_get_output_string(compiler)
+    // div a { color: blue; }
+    // Retrieve errors during compilation
+    error_status = sass_context_get_error_status(compiler)
+    json_error = sass_context_get_error_json(compiler)
+    // Release memory dedicated to the C compiler
+    sass_delete_compiler(compiler)
+
+
+## Internals
+
+Data is stored internally in structs:
+
+```C
+struct sass_options;
+struct sass_context : sass_options;
+struct sass_file_context : sass_context;
+struct sass_data_context : sass_context;
+```
+
+This mirrors very well how `libsass` uses these structures.
+
+- `sass_options` holds everything you feed in before the compilation. It also hosts `input_path` and `output_path` options, because they are used to generate/calculate relative links in source-maps. The `input_path` is shared with `sass_file_context`.
+- `sass_context` holds all the data returned by the compilation step. 
+- `sass_file_context` is a specific implementation that requires no additional fields
+- `sass_data_context` is a specific implementation that adds the `input_source` field
+
+Structs can be down-casted to access `context` or `options`.
+
+## Common Pitfalls
+
+### input_path
+
+The `input_path` is part of `sass_options`, but it also is the main option for `sass_file_context`. It is also used to generate relative file links in source-maps. Therefore it is pretty usefull to pass this information if you have a `sass_data_context` and know the original path.
+
+### output_path
+
+Be aware that `libsass` does not write the output file itself. This option merely exists to give `libsass` the proper information to generate links in source-maps. The file has to be written to the disk by the binding/implementation. If the `output_path` is omitted, `libsass` tries to extrapolate one from the `input_path` by replacing (or adding) the file ending with `.css`.
+
+## Implementation Samples
+
+We have created some minimal code samples:
+
+- [[Minimal sample for Sass Values|API-Sass-Values-Example]]
+- [[Minimal sample for Sass Context|API-Sass-Context-Example]]
+- [[Minimal sample for Sass Functions|API-Sass-Functions-Example]]
+
+## Real-World Implementations
+
+The proof is in the pudding, so we have highlighted a few implementations that should be on par with the latest libsass interface version. Some of them may not have all features implemented!
+
+1. [Perl Example](https://github.com/sass/perl-libsass/blob/master/lib/CSS/Sass.xs)
+2. [Go Example](http://godoc.org/github.com/wellington/wellington/context#GoBridge)
+3. [Node Example](https://github.com/sass/node-sass/blob/master/src/binding.cpp)
+
+## ABI forward compatibility
+
+We use a functional API to make dynamic linking more robust and future compatible. The API is not yet 100% stable, so we do not yet guarantee ABI forward compatibility. We will do so, once we increase the shared library version above 1.0.
