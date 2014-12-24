@@ -239,5 +239,5 @@ void sass_option_push_include_path (struct Sass_Options* options, const char* pa
 
 ### More links
 
-- [[Sass Context Examples|API-Sass-Context-Example]]
-- [[Sass Context Internals|API-Sass-Context-Internal]]
+- [[Sass Context Example|API-Sass-Context-Example]]
+- [[Sass Context Internal|API-Sass-Context-Internal]]
