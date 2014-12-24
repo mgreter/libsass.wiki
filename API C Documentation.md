@@ -117,6 +117,6 @@ We use a functional API to make dynamic linking more robust and future compatibl
 
 ## Documenting API internals
 
-- [[Sass Values Internals|API-Sass-Values-Internal]]
 - [[Sass Context Internals|API-Sass-Context-Internal]]
-- [[Sass Functions Internals|API-Sass-Functions-Internal]]
+- [[Sass Value Internals|API-Sass-Value-Internal]]
+- [[Sass Function Internals|API-Sass-Function-Internal]]
