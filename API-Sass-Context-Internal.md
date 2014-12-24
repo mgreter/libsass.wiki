@@ -1,8 +1,4 @@
 ```C
-#include "sass_context.h"
-```
-
-```C
 // Input behaviours
 enum Sass_Input_Style {
   SASS_CONTEXT_NULL,
