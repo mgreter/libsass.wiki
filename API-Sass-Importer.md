@@ -65,3 +65,8 @@ void sass_delete_import_list (struct Sass_Import**);
 // Just in case we have some stray import structs
 void sass_delete_import (struct Sass_Import*);
 ```
+
+### More links
+
+- [[Sass Importer Example|API-Sass-Importer-Example]]
+- [[Sass Importer Internal|API-Sass-Importer-Internal]]
