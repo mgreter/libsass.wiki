@@ -13,9 +13,11 @@ union Sass_Value* ADDCALL call_fn_foo(const union Sass_Value* s_args, void* cook
   // we actually abuse the void* to store an "int"
   return sass_make_number((intptr_t)cookie, "px");
 }
+
 extern "C" const char* ADDCALL libsass_get_version() {
   return libsass_version();
 }
+
 extern "C" Sass_C_Function_List ADDCALL libsass_load_functions()
 {
   // allocate a custom function caller
