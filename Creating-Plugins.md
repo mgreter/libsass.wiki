@@ -30,13 +30,15 @@ return fn_list;
 }
 ```
 
-## Compile on linux
+To compile the plugin you need to have libsass already built as a shared library (to link against it). The commands below expect the shared library in the `lib` sub-directory (`-Llib`). The plugin and the main libsass process should "consume" the same shared libsass library on runtime. It will propably also work if they use different libsass versions. In this case we check if the major versions are compatible (i.e. 3.1.3 and 3.1.1 would be considered compatible).
+
+## Compile with gcc on linux
 
 ```bash
 g++ -O2 -shared plugin.cpp -o plugin.so -fPIC -Llib -lsass
 ```
 
-## Compile with mingw
+## Compile with mingw on windows
 
 ```bash
 g++ -O2 -shared plugin.cpp -o plugin.dll -Llib -lsass
