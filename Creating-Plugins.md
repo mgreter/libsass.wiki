@@ -1,4 +1,4 @@
-Currently we only provide a way to load internal/custom functions from plugins. In the future we probably will also add a way to provide custom importers via plugins (needs some more refactoring).
+Currently we only provide a way to load internal/custom functions from plugins. In the future we probably will also add a way to provide custom importers via plugins (needs some more refactoring to support multiple importers with some kind of priority system).
 
 ## plugin.cpp
 
